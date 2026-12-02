@@ -1893,3 +1893,211 @@ body > * {
         flex: 0 1 auto;
     }
 }
+
+
+/* ---------- Ajustes finais de hierarquia e responsividade da home ---------- */
+
+/* Navegação mais ampla, acompanhando a largura real da tela. */
+.topo {
+    padding-inline: clamp(16px, 3vw, 48px);
+}
+.menu {
+    width: 100%;
+    max-width: 1680px;
+    padding-inline: clamp(18px, 2.4vw, 38px);
+}
+.menu__links {
+    gap: clamp(28px, 4vw, 64px);
+}
+
+/* Cabeçalho de projetos: título em uma linha e link no extremo direito. */
+.secao--projetos-home .secao__cabecalho {
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.secao--projetos-home .secao__cabecalho h2 {
+    max-width: none;
+    white-space: nowrap;
+    flex: 0 1 auto;
+}
+.secao--projetos-home .secao__cabecalho .link-secao {
+    margin-left: auto;
+    flex: 0 0 auto;
+    text-align: right;
+}
+
+/* A imagem recupera presença em desktop sem dominar a composição. */
+@media (min-width: 761px) {
+    .retrato {
+        width: min(112%, 660px);
+        margin-right: -2%;
+    }
+}
+
+/* Em telas menores, a foto vira um elemento lateral de apoio ao título. */
+@media (max-width: 760px) {
+    .hero {
+        position: relative;
+        display: block;
+        min-height: 430px;
+        padding-top: 58px;
+        padding-bottom: 46px;
+        isolation: isolate;
+    }
+    .hero__texto {
+        position: relative;
+        z-index: 2;
+        max-width: 680px;
+        padding: 0;
+    }
+    .hero h1 {
+        max-width: 15ch;
+        padding-right: clamp(22px, 7vw, 64px);
+        font-size: clamp(2.45rem, 7.8vw, 3.7rem);
+    }
+    .hero__descricao {
+        max-width: 38rem;
+        padding-right: 8%;
+    }
+    .retrato {
+        position: absolute;
+        z-index: 1;
+        top: 34px;
+        right: -5%;
+        width: clamp(170px, 34vw, 270px);
+        max-width: none;
+        margin: 0;
+        opacity: .48;
+        transform: none;
+        pointer-events: none;
+    }
+    .secao--projetos-home .secao__cabecalho {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+    }
+    .secao--projetos-home .secao__cabecalho h2 {
+        font-size: clamp(1.45rem, 4.2vw, 2rem);
+        white-space: nowrap;
+    }
+}
+
+/* Carrossel visual: projeto central dominante e vizinhos parcialmente visíveis. */
+@media (max-width: 760px) {
+    .secao--projetos-home {
+        width: 100%;
+        overflow: hidden;
+    }
+    .secao--projetos-home .secao__cabecalho {
+        padding-inline: 24px;
+    }
+    .secao--projetos-home .grade--galeria {
+        display: grid;
+        grid-template-columns: 30% 40% 30%;
+        gap: 0;
+        width: 100%;
+        padding: 24px 0 42px;
+        overflow: hidden;
+        align-items: center;
+    }
+    .secao--projetos-home .grade--galeria .card {
+        min-width: 0;
+        transform: scale(.78);
+        opacity: .3;
+        transition: transform .28s ease, opacity .28s ease;
+    }
+    .secao--projetos-home .grade--galeria .card:nth-child(1),
+    .secao--projetos-home .grade--galeria .card:nth-child(5) {
+        display: none;
+    }
+    .secao--projetos-home .grade--galeria .card:nth-child(2) {
+        grid-column: 1;
+        transform: translateX(24%) scale(.78);
+        opacity: .38;
+    }
+    .secao--projetos-home .grade--galeria .card:nth-child(3) {
+        grid-column: 2;
+        z-index: 2;
+        transform: scale(1.08);
+        opacity: 1;
+        border-color: var(--laranja-borda);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, .38), 0 0 0 1px var(--laranja-borda);
+    }
+    .secao--projetos-home .grade--galeria .card:nth-child(4) {
+        grid-column: 3;
+        transform: translateX(-24%) scale(.78);
+        opacity: .38;
+    }
+    .secao--projetos-home .grade--galeria .card:nth-child(n) .card__img {
+        aspect-ratio: 1 / 1;
+    }
+    .secao--projetos-home .grade--galeria .card:hover,
+    .secao--projetos-home .grade--galeria .card:focus-within {
+        transform: scale(1.08);
+    }
+    .secao--projetos-home .grade--galeria .card:nth-child(2):hover,
+    .secao--projetos-home .grade--galeria .card:nth-child(2):focus-within {
+        transform: translateX(24%) scale(.82);
+        opacity: .55;
+    }
+    .secao--projetos-home .grade--galeria .card:nth-child(4):hover,
+    .secao--projetos-home .grade--galeria .card:nth-child(4):focus-within {
+        transform: translateX(-24%) scale(.82);
+        opacity: .55;
+    }
+}
+
+@media (max-width: 560px) {
+    .menu {
+        gap: 10px;
+        padding: 9px 12px;
+    }
+    .menu__links {
+        gap: clamp(12px, 3.5vw, 22px);
+    }
+    .menu__links a {
+        font-size: .84rem;
+    }
+    .menu__marca {
+        gap: 7px;
+        font-size: .84rem;
+    }
+    .menu__sub {
+        display: none;
+    }
+    .menu .botao--curriculo {
+        padding: 8px 10px;
+        font-size: .82rem;
+    }
+    .hero {
+        min-height: 410px;
+        padding-top: 44px;
+    }
+    .hero h1 {
+        max-width: 13ch;
+        padding-right: 0;
+        font-size: clamp(2.25rem, 10vw, 3.1rem);
+    }
+    .hero__descricao {
+        padding-right: 0;
+        max-width: 34rem;
+    }
+    .retrato {
+        top: 24px;
+        right: -9%;
+        width: clamp(150px, 42vw, 210px);
+        opacity: .38;
+    }
+    .secao--projetos-home .secao__cabecalho {
+        padding-inline: 20px;
+        gap: 10px;
+    }
+    .secao--projetos-home .secao__cabecalho h2 {
+        font-size: clamp(1.3rem, 5vw, 1.65rem);
+    }
+    .secao--projetos-home .secao__cabecalho .link-secao {
+        font-size: .85rem;
+    }
+}
