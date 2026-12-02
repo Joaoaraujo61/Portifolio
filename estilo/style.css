@@ -1330,3 +1330,44 @@ li,
         font-weight: 600;
     }
 }
+
+
+/* ---------- Luz ambiente interativa ---------- */
+/* Um halo azul amplo e discreto, sempre atrás do conteúdo. */
+.cursor-luz {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0);
+    background: radial-gradient(
+        circle,
+        rgba(67, 119, 184, 0.105) 0%,
+        rgba(55, 105, 169, 0.065) 28%,
+        rgba(45, 88, 145, 0.025) 48%,
+        transparent 70%
+    );
+    transition: opacity 450ms ease;
+    will-change: transform, opacity;
+}
+
+.cursor-luz.is-visivel {
+    opacity: 1;
+}
+
+/* Mantém todos os elementos do site acima da iluminação. */
+body > :not(.cursor-luz) {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
+    .cursor-luz {
+        display: none;
+    }
+}
