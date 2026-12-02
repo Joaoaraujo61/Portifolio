@@ -15,7 +15,7 @@ const projetos = {
         contexto: "Projeto final • Programa Transforma-se (Serasa + Senac)",
         texto: "Catálogo web de músicas que permite pesquisar artistas, álbuns e faixas, ouvir prévias, avaliar, comentar e salvar favoritos. O projeto também reúne rankings, notícias e busca de letras, conectando diferentes fontes de dados musicais.",
         problema: "A proposta foi reunir descoberta musical e participação da comunidade em uma experiência única, com páginas próprias para artistas, álbuns e faixas.",
-        contribuicao: "Desenvolvido em equipe como Projeto Integrador do programa Serasa Transforme-se em parceria com o SENAC-DF. O repositório documenta a construção do catálogo, suas páginas, componentes e integrações.",
+        contribuicao: "Desenvolvido em equipe como Projeto Integrador do programa Serasa Transforme-se em parceria com o SENAC-DF. O repositório documenta a construção do catálogo, suas páginas, componentes e integrações. A autenticação é simulada no navegador com localStorage e a área de playlists ainda está em desenvolvimento.",
         desafios: ["Integração com iTunes Search API e TheAudioDB para dados e imagens", "Consumo de serviços de letras (Genius e Lyrics.ovh) com proxy serverless para proteger o token", "Organização em módulos JavaScript, componentes e serviços", "Implementação de avaliações, comentários, favoritos e autenticação simulada no navegador"],
         tags: ["HTML5", "CSS3", "JavaScript ES Modules", "iTunes API", "TheAudioDB", "Vercel Functions"],
         links: [
@@ -27,7 +27,7 @@ const projetos = {
         contexto: "Hackathon UnDF Conecta 2026 • Projeto colaborativo",
         texto: "Plataforma web criada para aproximar a universidade de sua comunidade acadêmica, reunindo ferramentas de participação, comunicação e avaliação institucional.",
         problema: "Informações, solicitações e opiniões da comunidade acadêmica podem ficar dispersas. A proposta organiza esses fluxos em módulos dentro de uma única plataforma.",
-        contribuicao: "Projeto desenvolvido por uma equipe de estudantes da UnDF. O sistema foi estruturado em módulos de Fórum, Calendário e Avaliação Institucional, com frontend e backend separados.",
+        contribuicao: "Projeto desenvolvido por uma equipe de estudantes da UnDF. O sistema foi estruturado em módulos de Fórum, Calendário e Avaliação Institucional, com frontend e backend separados. No estado documentado pelo repositório, a autenticação ainda não é real e o usuário de avaliação é de demonstração.",
         desafios: ["Arquitetura em camadas com rotas, controllers e services", "Integração entre Vue 3, TypeScript e API REST em Express", "Modelagem e persistência com Prisma e MariaDB/MySQL", "Organização de módulos para fórum, eventos e avaliações"],
         tags: ["Vue 3", "TypeScript", "Vuetify", "Node.js", "Express", "Prisma", "MariaDB"],
         links: [
