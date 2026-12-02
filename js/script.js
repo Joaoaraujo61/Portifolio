@@ -1,5 +1,25 @@
 /* Dados dos projetos exibidos no modal. Para editar um texto ou link, altere aqui. */
 const projetos = {
+    sigcon: {
+        titulo: "SIGCON — Sistema de Gerenciamento de Contratos",
+        contexto: "Projeto profissional • Desenvolvimento em equipe",
+        texto: "Sistema desenvolvido para apoiar a gestão e o acompanhamento de contratos administrativos do SENAC. A proposta é centralizar informações que antes eram controladas em planilhas e listas, facilitando consultas, acompanhamento de prazos e organização dos registros.",
+        problema: "A gestão dependia de controles descentralizados, tornando mais difícil acompanhar contratos, fornecedores, gestores, fiscais e informações relacionadas.",
+        contribuicao: "Atuação no desenvolvimento full stack, participando do levantamento de requisitos, documentação de regras de negócio e implementação de funcionalidades na interface e no back-end.",
+        desafios: ["Modelagem de dados e relacionamentos entre registros", "Integração da interface Vue.js com serviços Laravel", "Validações e regras de negócio para manter a consistência das informações", "Colaboração e versionamento com Git e GitHub"],
+        tags: ["Vue.js", "Laravel", "PHP", "MySQL", "Bootstrap", "Git"],
+        links: []
+    },
+    beebop: {
+        titulo: "BeeBop — Plataforma de descoberta musical",
+        contexto: "Projeto final • Programa Transforma-se (Serasa + Senac)",
+        texto: "Conceito de plataforma para descobrir, avaliar e compartilhar experiências musicais. A proposta reúne conteúdos sobre artistas, álbuns e músicas, com recursos de avaliação, comentários, favoritos e descoberta de novos interesses.",
+        problema: "A ideia nasceu da oportunidade de reunir descoberta musical e participação da comunidade em uma experiência integrada.",
+        contribuicao: "Projeto desenvolvido em equipe como trabalho final do programa. A proposta envolveu pensar o produto, suas funcionalidades e a experiência de quem busca descobrir e registrar preferências musicais.",
+        desafios: ["Organização de funcionalidades para diferentes tipos de conteúdo musical", "Construção de uma experiência de descoberta e avaliação", "Alinhamento de ideias e desenvolvimento colaborativo"],
+        tags: ["Projeto colaborativo", "Produto digital", "UX", "Descoberta musical"],
+        links: []
+    },
     ytdw: {
         titulo: "Baixador de Vídeos",
         contexto: "Projeto pessoal",
@@ -86,8 +106,18 @@ const ICONE_FECHAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const modal = document.getElementById("modal");
 
 function montarModal(p) {
-    const lista = p.praticei.map((i) => `<li>${i}</li>`).join("");
+    const lista = (p.praticei || p.desafios || []).map((i) => `<li>${i}</li>`).join("");
     const tags = p.tags.map((t) => `<li>${t}</li>`).join("");
+    const imagem = p.imagem ? `<div class="modal__img"><img src="${p.imagem}" alt="${p.alt}"></div>` : "";
+    const estudos = p.problema ? `
+            <h3 class="modal__sub">O problema</h3>
+            <p class="modal__texto">${p.problema}</p>
+            <h3 class="modal__sub">Minha participação</h3>
+            <p class="modal__texto">${p.contribuicao}</p>
+            <h3 class="modal__sub">Desafios e aprendizados</h3>
+            <ul class="lista">${lista}</ul>` : `
+            <h3 class="modal__sub">O que pratiquei</h3>
+            <ul class="lista">${lista}</ul>`;
     const links = p.links
         .map((l, i) => {
             const classe = i === 0 ? "botao" : "botao botao--neutro";
@@ -98,13 +128,12 @@ function montarModal(p) {
 
     modal.innerHTML = `
         <button type="button" class="modal__fechar" aria-label="Fechar">${ICONE_FECHAR}</button>
-        <div class="modal__img"><img src="${p.imagem}" alt="${p.alt}"></div>
+        ${imagem}
         <div class="modal__corpo">
             <p class="meta">${p.contexto}</p>
             <h2 id="modal-titulo">${p.titulo}</h2>
             <p class="modal__texto">${p.texto}</p>
-            <h3 class="modal__sub">O que pratiquei</h3>
-            <ul class="lista">${lista}</ul>
+            ${estudos}
             <ul class="tags modal__tags">${tags}</ul>
             <div class="hero__acoes modal__links">${links}</div>
         </div>`;
@@ -129,6 +158,52 @@ if (modal) {
 }
 
 
+
+/* ---------- Filtros da galeria de projetos ---------- */
+(() => {
+    const grade = document.getElementById("grade-projetos");
+    const botoes = document.querySelectorAll("[data-filtro]");
+    if (!grade || !botoes.length) return;
+
+    const cards = [...grade.querySelectorAll(".card")];
+    const contador = document.querySelector(".projetos-contagem");
+
+    function filtrar(categoria) {
+        let visiveis = 0;
+        cards.forEach((card) => {
+            const categorias = (card.dataset.categoria || "").split(" ");
+            const mostrar = categoria === "todos" || categorias.includes(categoria);
+            card.hidden = !mostrar;
+            if (mostrar) visiveis++;
+        });
+        if (contador) contador.textContent = `${visiveis} projeto(s)`;
+        botoes.forEach((botao) => {
+            const ativo = botao.dataset.filtro === categoria;
+            botao.classList.toggle("ativo", ativo);
+            botao.setAttribute("aria-pressed", String(ativo));
+        });
+    }
+
+    botoes.forEach((botao) => botao.addEventListener("click", () => filtrar(botao.dataset.filtro)));
+    filtrar("todos");
+})();
+
+/* ---------- Copiar e-mail de contato ---------- */
+document.querySelectorAll("[data-copy-email]").forEach((botao) => {
+    botao.addEventListener("click", async () => {
+        const email = botao.dataset.copyEmail;
+        const feedback = botao.parentElement.querySelector(".contato__feedback");
+        try {
+            await navigator.clipboard.writeText(email);
+            if (feedback) feedback.textContent = "E-mail copiado.";
+            const textoOriginal = botao.textContent;
+            botao.textContent = "Copiado!";
+            setTimeout(() => { botao.textContent = textoOriginal; }, 1800);
+        } catch {
+            if (feedback) feedback.textContent = `Copie este endereço: ${email}`;
+        }
+    });
+});
 
 /* ---------- Luz ambiente que acompanha o ponteiro ---------- */
 (() => {
