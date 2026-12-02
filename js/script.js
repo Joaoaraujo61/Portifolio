@@ -7,18 +7,68 @@ const projetos = {
         problema: "A gestão dependia de controles descentralizados, tornando mais difícil acompanhar contratos, fornecedores, gestores, fiscais e informações relacionadas.",
         contribuicao: "Atuação no desenvolvimento full stack, participando do levantamento de requisitos, documentação de regras de negócio e implementação de funcionalidades na interface e no back-end.",
         desafios: ["Modelagem de dados e relacionamentos entre registros", "Integração da interface Vue.js com serviços Laravel", "Validações e regras de negócio para manter a consistência das informações", "Colaboração e versionamento com Git e GitHub"],
-        tags: ["Vue.js", "Laravel", "PHP", "MySQL", "Bootstrap", "Git"],
+        tags: ["Vue.js", "Vuetify", "Laravel", "PHP", "MySQL", "Git"],
         links: []
     },
     beebop: {
         titulo: "BeeBop — Plataforma de descoberta musical",
         contexto: "Projeto final • Programa Transforma-se (Serasa + Senac)",
-        texto: "Conceito de plataforma para descobrir, avaliar e compartilhar experiências musicais. A proposta reúne conteúdos sobre artistas, álbuns e músicas, com recursos de avaliação, comentários, favoritos e descoberta de novos interesses.",
-        problema: "A ideia nasceu da oportunidade de reunir descoberta musical e participação da comunidade em uma experiência integrada.",
-        contribuicao: "Projeto desenvolvido em equipe como trabalho final do programa. A proposta envolveu pensar o produto, suas funcionalidades e a experiência de quem busca descobrir e registrar preferências musicais.",
-        desafios: ["Organização de funcionalidades para diferentes tipos de conteúdo musical", "Construção de uma experiência de descoberta e avaliação", "Alinhamento de ideias e desenvolvimento colaborativo"],
-        tags: ["Projeto colaborativo", "Produto digital", "UX", "Descoberta musical"],
-        links: []
+        texto: "Catálogo web de músicas que permite pesquisar artistas, álbuns e faixas, ouvir prévias, avaliar, comentar e salvar favoritos. O projeto também reúne rankings, notícias e busca de letras, conectando diferentes fontes de dados musicais.",
+        problema: "A proposta foi reunir descoberta musical e participação da comunidade em uma experiência única, com páginas próprias para artistas, álbuns e faixas.",
+        contribuicao: "Desenvolvido em equipe como Projeto Integrador do programa Serasa Transforme-se em parceria com o SENAC-DF. O repositório documenta a construção do catálogo, suas páginas, componentes e integrações.",
+        desafios: ["Integração com iTunes Search API e TheAudioDB para dados e imagens", "Consumo de serviços de letras (Genius e Lyrics.ovh) com proxy serverless para proteger o token", "Organização em módulos JavaScript, componentes e serviços", "Implementação de avaliações, comentários, favoritos e autenticação simulada no navegador"],
+        tags: ["HTML5", "CSS3", "JavaScript ES Modules", "iTunes API", "TheAudioDB", "Vercel Functions"],
+        links: [
+            { rotulo: "Ver código no GitHub", url: "https://github.com/Joaoaraujo61/Beebop", github: true }
+        ]
+    },
+    opencampus: {
+        titulo: "Open Campus — UnDF Conecta",
+        contexto: "Hackathon UnDF Conecta 2026 • Projeto colaborativo",
+        texto: "Plataforma web criada para aproximar a universidade de sua comunidade acadêmica, reunindo ferramentas de participação, comunicação e avaliação institucional.",
+        problema: "Informações, solicitações e opiniões da comunidade acadêmica podem ficar dispersas. A proposta organiza esses fluxos em módulos dentro de uma única plataforma.",
+        contribuicao: "Projeto desenvolvido por uma equipe de estudantes da UnDF. O sistema foi estruturado em módulos de Fórum, Calendário e Avaliação Institucional, com frontend e backend separados.",
+        desafios: ["Arquitetura em camadas com rotas, controllers e services", "Integração entre Vue 3, TypeScript e API REST em Express", "Modelagem e persistência com Prisma e MariaDB/MySQL", "Organização de módulos para fórum, eventos e avaliações"],
+        tags: ["Vue 3", "TypeScript", "Vuetify", "Node.js", "Express", "Prisma", "MariaDB"],
+        links: [
+            { rotulo: "Ver código no GitHub", url: "https://github.com/Joaoaraujo61/UnDF-conecta", github: true }
+        ]
+    },
+    hermes: {
+        titulo: "Hermes Network Control Center",
+        contexto: "Projeto pessoal • Dashboard de monitoramento",
+        texto: "Dashboard visual para acompanhar a rede de agentes do Hermes, visualizar relações entre perfis e consultar a atividade das tarefas em um quadro Kanban.",
+        problema: "A operação multiagente envolve perfis, estados e tarefas distribuídos. O projeto busca tornar essa estrutura mais fácil de acompanhar em uma visão centralizada.",
+        contribuicao: "Desenvolvimento de uma interface com mapa interativo de agentes, painel de detalhes e atividade por perfil. A aplicação consulta uma fonte local, atualiza os dados periodicamente e diferencia dados reais, demonstração e indisponibilidade.",
+        desafios: ["Visualização de nós e conexões com Vue Flow", "Atualização periódica sem redesenhar o grafo quando os dados não mudam", "Tratamento explícito de falhas, dados desatualizados e modo de demonstração", "Leitura do Kanban e organização de tarefas por perfil e estado"],
+        tags: ["Vue 3", "TypeScript", "Vite", "Vue Flow", "Vitest"],
+        links: [
+            { rotulo: "Ver código no GitHub", url: "https://github.com/Joaoaraujo61/Hermes_Dashboard_Center", github: true }
+        ]
+    },
+    rota: {
+        titulo: "Rota de Fuga",
+        contexto: "Projeto acadêmico • Projeto Aplicado II (UnDF)",
+        texto: "Jogo desktop desenvolvido em Java para abordar a violência contra a mulher e utilizar a interação como recurso de conscientização sobre um tema social.",
+        problema: "Transformar um tema social delicado em uma experiência educativa e interativa, com cuidado na forma de apresentar informações e estimular reflexão.",
+        contribuicao: "Projeto desenvolvido em equipe na disciplina Projeto Aplicado II. A aplicação utiliza Java Swing para estruturar a janela, o menu e a navegação entre telas do jogo.",
+        desafios: ["Organização da aplicação em telas e componentes", "Construção de uma experiência interativa em Java Swing", "Gerenciamento de áudio e trilha sonora", "Equilíbrio entre narrativa, interação e conscientização"],
+        tags: ["Java", "Swing", "Desktop", "Educação"],
+        links: [
+            { rotulo: "Ver código no GitHub", url: "https://github.com/Joaoaraujo61/Rota-de-Fuga", github: true }
+        ]
+    },
+    eventos: {
+        titulo: "Sistema de Gerenciamento de Eventos",
+        contexto: "Projeto acadêmico • Desenvolvimento de Sistemas (Senac)",
+        texto: "Aplicação web para cadastrar, consultar, editar, excluir e pesquisar eventos, armazenando informações como data, horário, local e cidade.",
+        problema: "Organizar o cadastro e a consulta de eventos em uma interface simples, com operações de manutenção dos registros.",
+        contribuicao: "Implementação de operações CRUD em PHP com persistência em MySQL, formulários web e listagem com pesquisa por nome.",
+        desafios: ["Operações SQL de inserção, consulta, atualização e exclusão", "Uso de prepared statements para consultas parametrizadas", "Integração entre PHP e MySQL", "Construção da interface com Bootstrap"],
+        tags: ["PHP", "MySQL", "HTML", "CSS", "Bootstrap 5"],
+        links: [
+            { rotulo: "Ver código no GitHub", url: "https://github.com/Joaoaraujo61/sistema-gerenciamento-eventos", github: true }
+        ]
     },
     ytdw: {
         titulo: "Baixador de Vídeos",
