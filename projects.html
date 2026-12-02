@@ -1,94 +1,95 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projetos</title>
+    <title>Projetos | João Pedro</title>
+    <meta name="description" content="Projetos pessoais e de estudo de João Pedro: Node.js, Java, HTML, CSS e JavaScript.">
+    <meta name="theme-color" content="#0c0e12">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilo/style.css">
     <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
 </head>
-
 <body>
-    <div class="pagina">
-        <header class="cabecalho">
-            <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="./index.html">Home</a>
-                <a class="cabecalho__menu__link" href="./about.html">Sobre Mim</a>
-                <a class="cabecalho__menu__link" href="./projects.html">Projetos</a>
-                <a href="./Joao_Pedro_de_Araujo_Dias_at.pdf" class="download_curriculo"><img
-                        src="assets/white-download-icon-png-32.png" alt="Currículo">Currículo</a>
-            </nav>
-        </header>
-        <main class="apresentacao">
-            <section class="apresentacao__conteudo">
-                <h1 class="apresentacao__conteudo__titulo">Projetos Pessoais</h1>
-                <div class="apresentacao__conteudo_portifolio">
-                    <div class="div">
-                        <div class=projetos>
-                            <div class="info">
-                                <p>Projeto desenvolvido durante o programa <strong>Oracle Next Education</strong>, usando conceitos como responsividade com <strong>HTML</strong> e <strong>CSS</strong> com uso de <strong>Flexbox</strong></p>
-                            </div>
-                            <img src="assets/55817f3d-d95b-4a68-ac97-8b3419d34c5a.png" alt="" srcset="">
-                            <a href="https://joaoaraujo61.github.io/Portifolio/" target="_blank">Portifólio</a>
-                            <a href="https://github.com/Joaoaraujo61/Portifolio" target="_blank">GitHub</a>
-                        </div>
-                        <div class="projetos">
-                            <div class="info-one">
-                                <p>Aplicação para fazer download de videos do YouTube, utilizando <strong>Node.js</strong> com a biblioteca <strong></br>yt-dlp-exec</strong></p>
-                            </div>
-                            <img src="assets/ytdw.png" alt="">
-                            <a href="https://github.com/Joaoaraujo61/yt-video-downloader" target="_blank">GitHub</a>
-                        </div>
-                        <div class="projetos">
-                            <div class="info">
-                                <p>Projeto de uma tela de login trabalhando apenas <strong>front-end</strong>, utilizando conceitos de reponsividade com <strong>media-query</strong> em <strong>CSS</strong></p>
-                            </div>
-                            <img src="assets/login.png" alt="" srcset="">
-                            <a href="https://joaoaraujo61.github.io/projeto-login/" target="_blank">Login Responsivo</a>
-                            <a href="https://github.com/Joaoaraujo61/projeto-login" target="_blank">GitHub</a>
-                        </div>
-                        <div class="projetos">
-                            <div class="info-one">
-                                <p>Bot Telegram feito como projeto de extensão, utiliando <strong>Node.js</strong>, <strong>API</strong> do Telegram e conceitos de <strong>programação assíncrona</strong> e <strong>hospedagem</strong></p>
-                            </div>
-                            <img src="assets/bot-telegram.png" alt="" srcset="">
-                            <a href="https://github.com/Joaoaraujo61/bot_telegram/" target="_blank">GitHub</a>
-                        </div>
-                    </div>
-                    <div class="div">
-                         <div class="projetos">
-                            <div class="info-one">
-                                <p>Conversor de moedas com  consulta a API com<strong>JAVA</strong>, desen volvido durante o <strong>Oracle ONE</strong></p>
-                            </div>
-                            <img src="assets/conversor.png" alt="" srcset="">
-                            <a href="https://github.com/Joaoaraujo61/Challenge-Conversor-de-Moedas" target="_blank">GitHub</a>
-                        </div>
-                        <div class="projetos">
-                            <div class="info">
-                                <p>Calculadora simples com <strong>HTML</strong>, <strong>CSS</strong> e <strong>Javascript</strong></p>
-                            </div>
-                            <img src="assets/calculator.png" alt="" srcset="">
-                            <a href="https://joaoaraujo61.github.io/calculardora/" target="_blank">Calculadora</a>
-                            <a href="https://github.com/Joaoaraujo61/calculardora" target="_blank">GitHub</a>
-                        </div>
-                        <div class="projetos">
-                            <div class="info">
-                                <p>Landing Page uitlizando <strong>Bootstrap</strong> na estilização</p>
-                            </div>
-                            <img src="assets/nexus-img.png" alt="" srcset="">
-                            <a href="https://joaoaraujo61.github.io/Nexus-Landing-Page/#" target="_blank">Nexus</a>
-                            <a href="https://github.com/Joaoaraujo61/Nexus-Landing-Page" target="_blank">GitHub</a>
-                        </div>
-                       <div>
-                    </div>
-                </div>
-            </section>
-        </main>
-        <footer class="rodape">
-            <p>Desenvolvido por João Pedro</p>
-        </footer>
-    </div>
-</body>
+    <header class="topo">
+        <nav class="menu" aria-label="Principal">
+            <a class="menu__marca" href="./index.html"><span class="menu__ponto"></span>João Pedro <span class="menu__sub">/ dev</span></a>
+            <ul class="menu__links">
+                <li><a href="./about.html">Sobre</a></li>
+                <li><a href="./projects.html" aria-current="page">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <a class="botao botao--curriculo" href="./Joao_Pedro_de_Araujo_Dias_at.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span>Currículo</span></a>
+        </nav>
+    </header>
+    <main>
+        <section class="pagina-titulo conteudo">
+            <h1>Projetos</h1>
+            <p>Projetos pessoais e de estudo, com o código aberto no GitHub. O SIGCON é um sistema interno do SENAC e por isso não tem link público; descrevo meu trabalho nele na página <a href="./about.html" style="color: var(--laranja)">Sobre</a>.</p>
+        </section>
 
+        <section class="secao conteudo" aria-label="Lista de projetos" style="padding-top: 48px">
+            <div class="grade grade--auto">
+                <article class="card">
+                    <div class="card__img"><img src="assets/ytdw.png" alt="Tela do Baixador de Vídeos com barra de progresso" loading="lazy"></div>
+                    <div class="card__corpo">
+                        <h3><button type="button" class="card__link" data-projeto="ytdw" aria-haspopup="dialog">Baixador de Vídeos</button></h3>
+                        <p>Aplicação que baixa vídeos do YouTube e atualiza o timestamp do arquivo salvo, usando a biblioteca yt-dlp-exec.</p>
+                        <ul class="tags"><li>Node.js</li><li>yt-dlp-exec</li></ul>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card__img"><img src="assets/bot-telegram.png" alt="Conversa com o Bot do Telegram" loading="lazy"></div>
+                    <div class="card__corpo">
+                        <h3><button type="button" class="card__link" data-projeto="bot" aria-haspopup="dialog">Bot Telegram</button></h3>
+                        <p>Bot criado como projeto de extensão. Consome a API do Telegram com programação assíncrona e roda em hospedagem online.</p>
+                        <ul class="tags"><li>Node.js</li><li>API</li><li>Async</li></ul>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card__img"><img src="assets/conversor.png" alt="Tela do conversor de moedas" loading="lazy"></div>
+                    <div class="card__corpo">
+                        <h3><button type="button" class="card__link" data-projeto="conv" aria-haspopup="dialog">Conversor de Moedas</button></h3>
+                        <p>Conversor de moedas em Java que consulta uma API de câmbio. Desenvolvido no programa Oracle Next Education.</p>
+                        <ul class="tags"><li>Java</li><li>API</li><li>POO</li></ul>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card__img"><img src="assets/login.png" alt="Tela de login responsiva" loading="lazy"></div>
+                    <div class="card__corpo">
+                        <h3><button type="button" class="card__link" data-projeto="login" aria-haspopup="dialog">Login Responsivo</button></h3>
+                        <p>Tela de login só com front-end, adaptada a celular e desktop com media queries.</p>
+                        <ul class="tags"><li>HTML</li><li>CSS</li><li>Responsivo</li></ul>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card__img"><img src="assets/calculator.png" alt="Calculadora simples no navegador" loading="lazy"></div>
+                    <div class="card__corpo">
+                        <h3><button type="button" class="card__link" data-projeto="calc" aria-haspopup="dialog">Calculadora</button></h3>
+                        <p>Calculadora simples feita com HTML, CSS e JavaScript, rodando no navegador.</p>
+                        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao contato conteudo" id="contato">
+            <h2>Contato</h2>
+            <p>Estou buscando uma vaga de estágio em desenvolvimento. O LinkedIn é o melhor caminho para falar comigo.</p>
+            <div class="hero__acoes">
+                <a class="botao" href="https://www.linkedin.com/in/joao-pedro-de-araujo-ti/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+                <a class="botao botao--neutro" href="https://github.com/Joaoaraujo61" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+                <a class="botao botao--neutro" href="./Joao_Pedro_de_Araujo_Dias_at.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Baixar currículo</a>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="modal" id="modal" aria-labelledby="modal-titulo"></dialog>
+    <script src="js/script.js"></script>
+    <footer class="rodape">
+        <p>Desenvolvido por João Pedro</p>
+    </footer>
+</body>
 </html>

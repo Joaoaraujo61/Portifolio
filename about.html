@@ -1,35 +1,116 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre Mim</title>
+    <title>Sobre | João Pedro</title>
+    <meta name="description" content="Experiência, formação e competências de João Pedro, desenvolvedor full stack com Vue.js, Laravel e MySQL.">
+    <meta name="theme-color" content="#0c0e12">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilo/style.css">
     <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
 </head>
 <body>
-    <header class="cabecalho">
-        <nav class="cabecalho__menu">
-            <a class="cabecalho__menu__link" href="./index.html">Home</a>
-            <a class="cabecalho__menu__link" href="./about.html">Sobre Mim</a>
-            <a class="cabecalho__menu__link" href="./projects.html">Projetos</a>
-            <a href="./Joao_Pedro_de_Araujo_Dias_at.pdf" class="download_curriculo"><img src="assets/white-download-icon-png-32.png" alt="Currículo">Currículo</a>
+    <header class="topo">
+        <nav class="menu" aria-label="Principal">
+            <a class="menu__marca" href="./index.html"><span class="menu__ponto"></span>João Pedro <span class="menu__sub">/ dev</span></a>
+            <ul class="menu__links">
+                <li><a href="./about.html" aria-current="page">Sobre</a></li>
+                <li><a href="./projects.html">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <a class="botao botao--curriculo" href="./Joao_Pedro_de_Araujo_Dias_at.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span>Currículo</span></a>
         </nav>
     </header>
-
-    <main class="apresentacao">
-        <section class="apresentacao__conteudo">
-            <h1 class="apresentacao__conteudo__titulo">Sobre Mim</h1>
-            <p class="apresentacao__conteudo__texto">
-                Olá! Sou João Pedro, um entusiasta da tecnologia desde cedo, sempre em busca de novos desafios e aprendizados. Sou proativo, comprometido e tenho facilidade para trabalhar em equipe, focando no desenvolvimento contínuo e na aplicação prática dos meus conhecimentos.
-            </p>
-            <p class="apresentacao__conteudo__texto">
-                Atualmente, sou estudante de Engenharia de Software e formado em Análise e Desenvolvimento de Sistemas. Tenho experiência em desenvolvimento web, com ênfase no back-end, além de conhecimento em versionamento de código. Busco uma oportunidade de estágio na área de desenvolvimento para aplicar minhas habilidades e aprimorar minha experiência.
-            </p>
+    <main>
+        <section class="pagina-titulo conteudo">
+            <h1>Sobre mim</h1>
+            <p>Sou estudante de Engenharia de Software na UnDF e tecnólogo em Análise e Desenvolvimento de Sistemas. Trabalho com desenvolvimento web full stack em ambiente profissional, com prazos definidos pela coordenação, e gosto de entender bem o problema antes de escrever código. Busco uma oportunidade em tecnologia da informação para aplicar o que sei e continuar aprendendo.</p>
         </section>
-        <img id="profile_img" src="jp.jpeg" alt="foto perfil">
-    </main>
 
+        <div class="conteudo">
+            <section class="bloco" aria-labelledby="exp">
+                <h2 id="exp">Experiência</h2>
+                <div>
+                    <article class="item">
+                        <div class="item__topo">
+                            <h3>Auxiliar de Programação Computacional <span class="status">Atual</span></h3>
+                            <span class="item__data">Fev. 2026 até hoje</span>
+                        </div>
+                        <p class="meta">Jovem Aprendiz na G4F, Brasília (DF)</p>
+                        <ul class="lista">
+                            <li>Desenvolvo o SIGCON, sistema de gestão e controle de contratos administrativos do SENAC, com Vue.js e Bootstrap no front-end e Laravel com MySQL no back-end.</li>
+                            <li>Crio funcionalidades de cadastro, consulta e controle de contratos, integrando back-end e front-end com foco na consistência das informações.</li>
+                            <li>Levanto requisitos com a coordenação e os usuários para definir escopo e prioridades antes de implementar, e mantenho a documentação de requisitos, regras de negócio e decisões.</li>
+                            <li>Verifico as funcionalidades entregues e faço ajustes de back-end e de interface conforme a equipe e os usuários pedem.</li>
+                            <li>Uso Git e GitHub no dia a dia, incluindo resolução de conflitos.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="bloco" aria-labelledby="comp">
+                <h2 id="comp">Competências</h2>
+                <div class="competencias">
+                    <div><h3>Back-end e banco de dados</h3><ul class="tags"><li>Laravel</li><li>PHP</li><li>Node.js</li><li>Java</li><li>MySQL</li><li>API REST</li></ul></div>
+                    <div><h3>Front-end</h3><ul class="tags"><li>Vue.js</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Bootstrap</li></ul></div>
+                    <div><h3>Ferramentas e práticas</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>NPM</li><li>POO</li><li>Metodologias ágeis</li><li>Levantamento de requisitos</li><li>Documentação</li></ul></div>
+                </div>
+            </section>
+
+            <section class="bloco" aria-labelledby="form">
+                <h2 id="form">Formação</h2>
+                <div>
+                    <article class="item">
+                        <div class="item__topo">
+                            <h3>Engenharia de Software <span class="status">Em andamento</span></h3>
+                            <span class="item__data">Ago. 2025 a jun. 2029 (previsão)</span>
+                        </div>
+                        <p class="meta">UnDF, 3º semestre</p>
+                    </article>
+                    <article class="item">
+                        <div class="item__topo">
+                            <h3>Tecnologia em Análise e Desenvolvimento de Sistemas</h3>
+                            <span class="item__data">Jan. 2024 a jun. 2026</span>
+                        </div>
+                        <p class="meta">Universidade Cruzeiro do Sul, concluído</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="bloco" aria-labelledby="cursos">
+                <h2 id="cursos">Cursos e idiomas</h2>
+                <div>
+                    <article class="item">
+                        <div class="item__topo">
+                            <h3>Oracle Next Education: Programador Back-end</h3>
+                            <span class="item__data">Alura e Oracle</span>
+                        </div>
+                        <p class="meta">Java e Orientação a Objetos (53h), Iniciante em Programação (70h) e Desenvolvimento Pessoal (36h)</p>
+                    </article>
+                    <article class="item">
+                        <div class="item__topo">
+                            <h3>Inglês avançado</h3>
+                            <span class="item__data">708 horas no CIL Gama</span>
+                        </div>
+                        <p class="meta">Português nativo</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <section class="secao contato conteudo" id="contato">
+            <h2>Contato</h2>
+            <p>Estou buscando uma vaga de estágio em desenvolvimento. O LinkedIn é o melhor caminho para falar comigo.</p>
+            <div class="hero__acoes">
+                <a class="botao" href="https://www.linkedin.com/in/joao-pedro-de-araujo-ti/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+                <a class="botao botao--neutro" href="https://github.com/Joaoaraujo61" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+                <a class="botao botao--neutro" href="./Joao_Pedro_de_Araujo_Dias_at.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Baixar currículo</a>
+            </div>
+        </section>
+    </main>
     <footer class="rodape">
         <p>Desenvolvido por João Pedro</p>
     </footer>
