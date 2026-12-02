@@ -2446,3 +2446,21 @@ body {
         opacity: .32;
     }
 }
+
+
+/* Alinha o recorte colorido ao retrato em escala real.
+   A imagem duplicada usa o enquadramento original; alterar a janela sem
+   recalcular a escala desloca o rosto em relação ao corpo. */
+.pagina-titulo--sobre .retrato--sobre .retrato__faixa {
+    left: 47%;
+    right: 28%;
+    top: 1%;
+    bottom: 30%;
+}
+.pagina-titulo--sobre .retrato--sobre .retrato__faixa img {
+    width: 400%;
+    height: 144.93%;
+    left: -188%;
+    top: -1.449%;
+    max-width: none;
+}
