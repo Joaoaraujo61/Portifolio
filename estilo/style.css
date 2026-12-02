@@ -2101,3 +2101,190 @@ body > * {
         font-size: .85rem;
     }
 }
+
+
+/* ---------- Hierarquia interativa e acabamento dos cards ---------- */
+/* Proporção mais horizontal: capas com leitura de miniatura de projeto. */
+.secao--projetos-home .grade--galeria .card__img,
+.grade--auto.grade--galeria .card__img {
+    aspect-ratio: 16 / 11;
+}
+
+/* Ao explorar um card, ele assume o primeiro plano e os demais recuam. */
+@media (hover: hover) and (pointer: fine) {
+    .secao--projetos-home .grade--galeria:has(.card:hover) .card:not(:hover) {
+        transform: scale(.82);
+        opacity: .58;
+    }
+    .secao--projetos-home .grade--galeria .card:hover {
+        z-index: 8;
+        transform: translateY(-16px) scale(1.18);
+        opacity: 1;
+        border-color: var(--laranja);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, .5), 0 0 0 1px var(--laranja-borda);
+    }
+    .grade--auto.grade--galeria:has(.card:hover) .card:not(:hover) {
+        transform: scale(.88);
+        opacity: .58;
+    }
+    .grade--auto.grade--galeria .card:hover {
+        z-index: 8;
+        transform: translateY(-12px) scale(1.09);
+        opacity: 1;
+    }
+}
+
+/* Sobre mim: retrato menor, lateral e alinhado ao bloco de título. */
+.pagina-titulo--sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+    align-items: center;
+    gap: clamp(28px, 6vw, 84px);
+    padding-top: clamp(58px, 7vw, 88px);
+}
+.pagina-titulo__texto {
+    min-width: 0;
+}
+.retrato--sobre {
+    width: min(100%, 320px);
+    justify-self: end;
+    transform: translateY(8px);
+    opacity: .92;
+}
+.retrato--sobre .retrato__faixa {
+    left: 43%;
+    right: 24%;
+    top: 2%;
+    bottom: 28%;
+}
+
+/* Todas as páginas compartilham a composição de contato da home. */
+.contato {
+    grid-template-columns: minmax(240px, .78fr) minmax(0, 1.22fr);
+    column-gap: clamp(36px, 7vw, 112px);
+    row-gap: 18px;
+    align-items: start;
+    padding-top: clamp(68px, 9vw, 112px);
+    padding-bottom: 72px;
+    border-top: 1px solid var(--borda);
+}
+.contato__intro {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    max-width: 420px;
+}
+.contato__eyebrow {
+    margin-bottom: 12px;
+    color: var(--laranja-forte);
+    font-size: .72rem;
+    font-weight: 650;
+    letter-spacing: .14em;
+}
+.contato__intro h2 {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -.05em;
+}
+.contato__intro > p:last-child {
+    margin-top: 18px;
+    max-width: 34rem;
+    color: var(--texto-suave);
+    line-height: 1.8;
+}
+.contato > .hero__acoes {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin-top: 12px;
+    gap: 12px;
+}
+.contato > .hero__acoes .botao {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .pagina-titulo--sobre {
+        grid-template-columns: minmax(0, 1fr) minmax(190px, 260px);
+        gap: 24px;
+    }
+    .retrato--sobre {
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .pagina-titulo--sobre {
+        position: relative;
+        display: block;
+        min-height: 310px;
+        isolation: isolate;
+    }
+    .pagina-titulo__texto {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+    }
+    .pagina-titulo--sobre .pagina-titulo__texto h1,
+    .pagina-titulo--sobre .pagina-titulo__texto p {
+        position: relative;
+        z-index: 2;
+    }
+    .retrato--sobre {
+        position: absolute;
+        z-index: 1;
+        top: 44px;
+        right: 8px;
+        width: clamp(170px, 34vw, 250px);
+        opacity: .38;
+        transform: none;
+        pointer-events: none;
+    }
+    .pagina-titulo--sobre .pagina-titulo__texto p {
+        padding-right: 5%;
+    }
+    .contato {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+    .contato__intro,
+    .contato > .hero__acoes {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .contato__intro {
+        max-width: 560px;
+    }
+    .contato > .hero__acoes {
+        margin-top: 18px;
+    }
+    /* Vizinhos continuam perceptíveis, sem competir com o projeto central. */
+    .secao--projetos-home .grade--galeria .card:nth-child(2),
+    .secao--projetos-home .grade--galeria .card:nth-child(4) {
+        opacity: .58;
+    }
+}
+@media (max-width: 560px) {
+    .pagina-titulo--sobre {
+        min-height: 340px;
+        padding-top: 44px;
+    }
+    .retrato--sobre {
+        top: 28px;
+        right: -8px;
+        width: clamp(150px, 42vw, 205px);
+        opacity: .32;
+    }
+    .pagina-titulo--sobre .pagina-titulo__texto p {
+        padding-right: 0;
+    }
+    .contato {
+        padding-top: 58px;
+        padding-bottom: 52px;
+    }
+    .contato > .hero__acoes {
+        align-items: stretch;
+    }
+    .contato > .hero__acoes .botao {
+        flex: 0 1 auto;
+    }
+}
