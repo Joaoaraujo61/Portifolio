@@ -127,3 +127,53 @@ if (modal) {
     });
     modal.addEventListener("close", () => document.body.classList.remove("modal-aberto"));
 }
+
+
+/* ---------- Luz ambiente que acompanha o ponteiro ---------- */
+(() => {
+    const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dispositivoComPonteiro = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (movimentoReduzido || !dispositivoComPonteiro) return;
+
+    const luz = document.createElement("div");
+    luz.className = "cursor-luz";
+    luz.setAttribute("aria-hidden", "true");
+    document.body.appendChild(luz);
+
+    let alvoX = window.innerWidth / 2;
+    let alvoY = window.innerHeight / 2;
+    let atualX = alvoX;
+    let atualY = alvoY;
+    let animacaoAtiva = false;
+
+    function animar() {
+        atualX += (alvoX - atualX) * 0.085;
+        atualY += (alvoY - atualY) * 0.085;
+
+        luz.style.transform = `translate3d(${atualX}px, ${atualY}px, 0) translate(-50%, -50%)`;
+
+        if (Math.abs(alvoX - atualX) > 0.5 || Math.abs(alvoY - atualY) > 0.5) {
+            requestAnimationFrame(animar);
+        } else {
+            animacaoAtiva = false;
+        }
+    }
+
+    window.addEventListener("pointermove", (evento) => {
+        if (evento.pointerType === "touch") return;
+
+        alvoX = evento.clientX;
+        alvoY = evento.clientY;
+        luz.classList.add("is-visivel");
+
+        if (!animacaoAtiva) {
+            animacaoAtiva = true;
+            requestAnimationFrame(animar);
+        }
+    }, { passive: true });
+
+    document.documentElement.addEventListener("pointerleave", () => {
+        luz.classList.remove("is-visivel");
+    });
+})();
