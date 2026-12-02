@@ -1343,10 +1343,10 @@ body::before {
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(
-        560px circle at var(--luz-x, 50%) var(--luz-y, 50%),
-        rgba(66, 126, 205, 0.20) 0%,
-        rgba(57, 112, 190, 0.13) 24%,
-        rgba(48, 94, 164, 0.055) 48%,
+        600px circle at var(--luz-x, 50%) var(--luz-y, 50%),
+        rgba(66, 126, 205, 0.24) 0%,
+        rgba(57, 112, 190, 0.16) 24%,
+        rgba(48, 94, 164, 0.07) 48%,
         transparent 72%
     );
     transition: opacity 500ms ease;
