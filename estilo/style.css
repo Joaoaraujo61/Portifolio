@@ -1462,3 +1462,30 @@ body > * {
         flex-basis: 100%;
     }
 }
+
+
+/* ---------- Capas tipográficas dos novos projetos ---------- */
+.project-cover--opencampus {
+    background:
+        radial-gradient(ellipse at 18% 82%, rgba(63, 126, 116, .30), transparent 55%),
+        linear-gradient(135deg, #172b2b, #101519);
+}
+.project-cover--opencampus::after { background: #4b9385; }
+.project-cover--hermes {
+    background:
+        radial-gradient(ellipse at 78% 18%, rgba(90, 116, 168, .34), transparent 58%),
+        linear-gradient(135deg, #1b2332, #101318);
+}
+.project-cover--hermes::after { background: #617eaf; }
+.project-cover--rota {
+    background:
+        radial-gradient(ellipse at 18% 18%, rgba(158, 104, 91, .28), transparent 58%),
+        linear-gradient(135deg, #2b2222, #121518);
+}
+.project-cover--rota::after { background: #a66e5f; }
+.project-cover--eventos {
+    background:
+        radial-gradient(ellipse at 78% 82%, rgba(155, 137, 88, .26), transparent 58%),
+        linear-gradient(135deg, #29271f, #121518);
+}
+.project-cover--eventos::after { background: #a28d58; }
