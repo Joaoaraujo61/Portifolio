@@ -1598,3 +1598,298 @@ body > * {
         aspect-ratio: 16 / 10;
     }
 }
+
+
+/* ---------- Composição mais orgânica da página inicial ---------- */
+/* O conteúdo ganha larguras próprias e alinhamentos menos rígidos,
+   sem perder a consistência da tipografia e dos espaços. */
+.hero {
+    grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+    gap: clamp(36px, 6vw, 100px);
+    padding-top: clamp(76px, 10vw, 138px);
+    padding-bottom: clamp(52px, 7vw, 96px);
+}
+
+.hero__texto {
+    max-width: 680px;
+    padding-block: 12px 28px;
+}
+
+.hero h1 {
+    max-width: 12ch;
+    font-size: clamp(2.7rem, 5.2vw, 4.7rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+}
+
+.hero__descricao {
+    max-width: 39rem;
+    margin-top: clamp(22px, 3vw, 34px);
+    line-height: 1.8;
+}
+
+.hero__acoes {
+    margin-top: 28px;
+    gap: 10px;
+}
+
+.hero__acoes .botao {
+    margin-right: 4px;
+}
+
+.retrato {
+    width: min(100%, 600px);
+    max-width: none;
+    justify-self: end;
+    transform: translate(2.5%, 2%);
+}
+
+.secao--projetos-home {
+    padding-top: clamp(54px, 8vw, 104px);
+    padding-bottom: 30px;
+}
+
+.secao--projetos-home .secao__cabecalho {
+    display: flex;
+    align-items: end;
+    justify-content: flex-start;
+    gap: clamp(24px, 5vw, 76px);
+    margin-bottom: clamp(22px, 3vw, 38px);
+    padding-inline: 12px;
+}
+
+.secao--projetos-home .secao__cabecalho h2 {
+    max-width: 11ch;
+    font-size: clamp(1.8rem, 3.4vw, 2.65rem);
+    line-height: 1.08;
+    letter-spacing: -.05em;
+}
+
+.secao--projetos-home .secao__cabecalho .link-secao {
+    margin-bottom: 5px;
+    white-space: nowrap;
+}
+
+.secao--projetos-home .grade--galeria {
+    grid-template-columns: .9fr 1fr 1.14fr 1fr .9fr;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 30px);
+    padding-top: 24px;
+    padding-bottom: 54px;
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(1) {
+    transform: translateY(22px) scale(.91);
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(2) {
+    transform: translateY(-12px) scale(.98);
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(3) {
+    transform: translateY(0) scale(1.08);
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(4) {
+    transform: translateY(-18px) scale(.98);
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(5) {
+    transform: translateY(18px) scale(.91);
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(1) .card__img,
+.secao--projetos-home .grade--galeria .card:nth-child(5) .card__img {
+    aspect-ratio: 4 / 5;
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(2) .card__img,
+.secao--projetos-home .grade--galeria .card:nth-child(4) .card__img {
+    aspect-ratio: 5 / 5.5;
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(3) .card__img {
+    aspect-ratio: 1 / 1;
+}
+
+.secao--projetos-home .grade--galeria .card:hover,
+.secao--projetos-home .grade--galeria .card:focus-within {
+    transform: translateY(-12px) scale(1.045);
+}
+
+.secao--projetos-home .grade--galeria .card:nth-child(3):hover,
+.secao--projetos-home .grade--galeria .card:nth-child(3):focus-within {
+    transform: translateY(-15px) scale(1.12);
+}
+
+/* Contato deixa de ser uma fila de botões e passa a usar o espaço
+   conforme o tamanho do texto e dos meios de contato. */
+.contato {
+    display: grid;
+    grid-template-columns: minmax(240px, .78fr) minmax(0, 1.22fr);
+    column-gap: clamp(36px, 7vw, 112px);
+    row-gap: 18px;
+    align-items: start;
+    padding-top: clamp(68px, 9vw, 112px);
+    padding-bottom: 72px;
+    border-top: 1px solid var(--borda);
+}
+
+.contato__intro {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    max-width: 420px;
+}
+
+.contato__eyebrow {
+    margin-bottom: 12px;
+    color: var(--laranja-forte);
+    font-size: .72rem;
+    font-weight: 650;
+    letter-spacing: .14em;
+}
+
+.contato__intro h2 {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -.05em;
+}
+
+.contato__intro > p:last-child {
+    margin-top: 18px;
+    max-width: 34rem;
+    color: var(--texto-suave);
+    line-height: 1.8;
+}
+
+.contato > .hero__acoes {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin-top: 12px;
+    gap: 12px;
+}
+
+.contato > .hero__acoes .botao {
+    margin: 0;
+}
+
+@media (max-width: 1100px) {
+    .hero {
+        grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+        gap: 32px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 5vw, 3.8rem);
+    }
+
+    .secao--projetos-home .grade--galeria {
+        gap: 18px;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(n) {
+        transform: none;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(3) {
+        transform: translateY(-8px) scale(1.025);
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(n) .card__img {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+@media (max-width: 760px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding-top: 58px;
+    }
+
+    .hero__texto {
+        max-width: 620px;
+        padding-bottom: 0;
+    }
+
+    .hero h1 {
+        max-width: 14ch;
+        font-size: clamp(2.6rem, 9vw, 4rem);
+    }
+
+    .retrato {
+        width: min(78%, 440px);
+        justify-self: end;
+        margin-top: -8px;
+        transform: translateX(3%);
+    }
+
+    .secao--projetos-home .secao__cabecalho {
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .contato {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .contato__intro,
+    .contato > .hero__acoes {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .contato__intro {
+        max-width: 560px;
+    }
+
+    .contato > .hero__acoes {
+        margin-top: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero {
+        padding-top: 42px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.35rem, 11vw, 3.2rem);
+    }
+
+    .hero__descricao {
+        font-size: 1rem;
+        line-height: 1.72;
+    }
+
+    .retrato {
+        width: 88%;
+        margin-top: 8px;
+    }
+
+    .secao--projetos-home .secao__cabecalho {
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .secao--projetos-home .secao__cabecalho h2 {
+        max-width: 13ch;
+    }
+
+    .contato {
+        padding-top: 58px;
+        padding-bottom: 52px;
+    }
+
+    .contato > .hero__acoes {
+        align-items: stretch;
+    }
+
+    .contato > .hero__acoes .botao {
+        flex: 0 1 auto;
+    }
+}
