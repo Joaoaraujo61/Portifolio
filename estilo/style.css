@@ -10,7 +10,8 @@
     --laranja-borda: rgba(255, 138, 79, 0.45);
     --ciano: #4cc9f5;
     --ciano-fundo: rgba(76, 201, 245, 0.1);
-    --fonte: "Riosark", "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --fonte-titulos: "Manrope", "Inter", system-ui, sans-serif;
     --largura: 1080px;
 }
 
@@ -1129,4 +1130,29 @@ body.modal-aberto {
         0 0 0 1px rgba(76, 201, 245, .72),
         0 0 22px rgba(76, 201, 245, .28),
         0 24px 54px rgba(0, 0, 0, .42);
+}
+
+
+/* ---------- Sistema tipográfico: Manrope + Inter ---------- */
+h1, h2, h3, h4, h5, h6,
+.hero__titulo,
+.pagina-titulo h1,
+.secao__cabecalho h2,
+.card__link,
+.modal__corpo h2 {
+    font-family: var(--fonte-titulos);
+    letter-spacing: -0.035em;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+p,
+li,
+.menu__links,
+.botao,
+.tags {
+    font-family: var(--fonte);
 }
