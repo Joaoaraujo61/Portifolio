@@ -1262,3 +1262,71 @@ li,
         0 0 0 1px rgba(165, 172, 183, .28),
         0 20px 48px rgba(0, 0, 0, .42);
 }
+
+
+/* ---------- Hierarquia de atenção: acentos pontuais ---------- */
+:root {
+    --laranja: #d58b65;
+    --laranja-fundo: rgba(213, 139, 101, 0.11);
+    --laranja-borda: rgba(213, 139, 101, 0.34);
+    --laranja-forte: #e6a078;
+}
+
+/* Ação principal: o caminho de contato deve ser o ponto mais evidente. */
+.botao:not(.botao--neutro) {
+    background: var(--laranja);
+    border-color: var(--laranja);
+    color: #17120f;
+    font-weight: 650;
+}
+
+.botao:not(.botao--neutro):hover {
+    background: var(--laranja-forte);
+    border-color: var(--laranja-forte);
+}
+
+/* Navegação e links: acento apenas para indicar localização e próximo passo. */
+.menu__ponto {
+    background: var(--laranja);
+    box-shadow: 0 0 9px rgba(213, 139, 101, 0.24);
+}
+
+.menu__links a[aria-current="page"],
+.menu__links a:hover,
+.link-secao {
+    color: var(--laranja-forte);
+}
+
+.link-secao {
+    font-weight: 550;
+}
+
+/* Informação de estado e marcadores: pequenos sinais, sem competir com títulos. */
+.status {
+    border-color: var(--laranja-borda);
+    background: var(--laranja-fundo);
+    color: var(--laranja-forte);
+}
+
+.lista li::before {
+    width: 5px;
+    height: 5px;
+    background: var(--laranja);
+}
+
+.grade--galeria .card:hover,
+.grade--galeria .card:focus-within {
+    border-color: var(--laranja-borda);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, .42), 0 0 0 1px var(--laranja-borda);
+}
+
+/* O destaque do conteúdo permanece discreto; a cor aparece só na borda. */
+.destaque {
+    border-left-color: var(--laranja);
+}
+
+@media (max-width: 640px) {
+    .botao:not(.botao--neutro) {
+        font-weight: 600;
+    }
+}
