@@ -10,7 +10,7 @@
     --laranja-borda: rgba(255, 138, 79, 0.45);
     --ciano: #4cc9f5;
     --ciano-fundo: rgba(76, 201, 245, 0.1);
-    --fonte: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --fonte: "Riosark", "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --largura: 1080px;
 }
 
@@ -1116,4 +1116,17 @@ body.modal-aberto {
     .grade--auto .card__link {
         transition: none;
     }
+}
+
+
+/* ---------- Acabamento azul dos cards de projeto ---------- */
+.grade--galeria .card:hover,
+.grade--galeria .card:focus-within,
+.grade--auto .card:hover,
+.grade--auto .card:focus-within {
+    border-color: var(--ciano);
+    box-shadow:
+        0 0 0 1px rgba(76, 201, 245, .72),
+        0 0 22px rgba(76, 201, 245, .28),
+        0 24px 54px rgba(0, 0, 0, .42);
 }
