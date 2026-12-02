@@ -27,9 +27,15 @@
         </nav>
     </header>
     <main>
-        <section class="pagina-titulo conteudo">
-            <h1>Sobre mim</h1>
-            <p>Sou estudante de Engenharia de Software na UnDF e tecnólogo em Análise e Desenvolvimento de Sistemas. Tenho interesse em desenvolver soluções que facilitem processos e resolvam problemas reais, participando de diferentes etapas do desenvolvimento, da compreensão dos requisitos à implementação. Gosto de aprender novas tecnologias, trocar ideias e construir soluções em conjunto. Atualmente, busco novos desafios na área de desenvolvimento de software.</p>
+        <section class="pagina-titulo conteudo pagina-titulo--sobre">
+            <div class="pagina-titulo__texto">
+                <h1>Sobre mim</h1>
+                <p>Sou estudante de Engenharia de Software na UnDF e tecnólogo em Análise e Desenvolvimento de Sistemas. Tenho interesse em desenvolver soluções que facilitem processos e resolvam problemas reais, participando de diferentes etapas do desenvolvimento, da compreensão dos requisitos à implementação. Gosto de aprender novas tecnologias, trocar ideias e construir soluções em conjunto. Atualmente, busco novos desafios na área de desenvolvimento de software.</p>
+            </div>
+            <div class="retrato retrato--sobre" aria-hidden="true">
+                <img class="retrato__base" src="assets/perfil.webp" width="1000" height="879" alt="">
+                <div class="retrato__faixa"><img src="assets/perfil.webp" alt=""></div>
+            </div>
         </section>
 
         <div class="conteudo">
@@ -104,8 +110,11 @@
         </div>
 
         <section class="secao contato conteudo" id="contato">
-            <h2>Contato</h2>
-            <p>Estou buscando uma vaga de estágio em desenvolvimento. Você pode falar comigo pelo LinkedIn ou diretamente por e-mail.</p>
+            <div class="contato__intro">
+                <p class="contato__eyebrow">VAMOS CONVERSAR</p>
+                <h2>Contato</h2>
+                <p>Estou buscando uma vaga de estágio em desenvolvimento. Se quiser trocar uma ideia sobre tecnologia, projetos ou oportunidades, entre em contato.</p>
+            </div>
             <div class="hero__acoes">
                 <a class="botao botao--neutro" href="mailto:joaopedrodearaujo61@gmail.com">joaopedrodearaujo61@gmail.com</a>
                 <button class="botao botao--neutro" type="button" data-copy-email="joaopedrodearaujo61@gmail.com">Copiar e-mail</button>
