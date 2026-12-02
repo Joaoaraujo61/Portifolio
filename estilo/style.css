@@ -1,15 +1,15 @@
 :root {
-    --fundo: #0c0e12;
-    --superficie: #13161b;
-    --superficie-2: #1a1e25;
-    --borda: #262b33;
-    --texto: #eceef2;
-    --texto-suave: #b4bac4;
-    --laranja: #ff8a4f;
-    --laranja-fundo: rgba(255, 138, 79, 0.12);
-    --laranja-borda: rgba(255, 138, 79, 0.45);
-    --ciano: #4cc9f5;
-    --ciano-fundo: rgba(76, 201, 245, 0.1);
+    --fundo: #0b0d10;
+    --superficie: #12151a;
+    --superficie-2: #191d23;
+    --borda: #292e36;
+    --texto: #f1f2f4;
+    --texto-suave: #a5acb7;
+    --laranja: #c98b6d;
+    --laranja-fundo: rgba(201, 139, 109, 0.08);
+    --laranja-borda: rgba(201, 139, 109, 0.28);
+    --ciano: #a5acb7;
+    --ciano-fundo: rgba(165, 172, 183, 0.07);
     --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --fonte-titulos: "Manrope", "Inter", system-ui, sans-serif;
     --largura: 1080px;
@@ -1155,4 +1155,110 @@ li,
 .botao,
 .tags {
     font-family: var(--fonte);
+}
+
+
+/* ---------- Direção visual minimalista ---------- */
+/* A interface prioriza neutros; o laranja fica restrito a pequenos acentos. */
+:focus-visible {
+    outline-color: #c5cbd4;
+}
+
+.menu__ponto {
+    background-color: #a5acb7;
+    box-shadow: none;
+}
+
+.menu__links a:hover,
+.menu__links a[aria-current="page"] {
+    color: var(--texto);
+}
+
+.botao {
+    border-color: #e4e7eb;
+    background: #e4e7eb;
+    color: #101216;
+}
+
+.botao:hover {
+    border-color: #fff;
+    background: #fff;
+}
+
+.botao--neutro {
+    border-color: var(--borda);
+    background: transparent;
+    color: var(--texto-suave);
+}
+
+.botao--neutro:hover {
+    border-color: #626a76;
+    background: var(--superficie-2);
+    color: var(--texto);
+}
+
+.selo,
+.status {
+    border-color: var(--borda);
+    background: var(--superficie);
+    color: var(--texto-suave);
+}
+
+.retrato::before {
+    background: radial-gradient(ellipse at 50% 45%, rgba(190, 198, 210, 0.08), transparent 62%);
+}
+
+.retrato__faixa {
+    border-color: #a5acb7;
+    box-shadow: none;
+}
+
+.link-secao {
+    color: var(--texto-suave);
+}
+
+.link-secao:hover {
+    color: var(--texto);
+}
+
+.lista li::before {
+    background-color: #747d89;
+}
+
+.grade--galeria .card:hover,
+.grade--galeria .card:focus-within {
+    border-color: #626a76;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, .42), 0 0 0 1px rgba(165, 172, 183, .16);
+}
+
+.grade--galeria .card__img {
+    background:
+        linear-gradient(135deg, #20252d, #12151a);
+}
+
+.grade--galeria .card__img::after,
+.grade--auto .card__img::after {
+    background: rgba(7, 9, 12, .78);
+}
+
+@media (hover: none) {
+    .grade--galeria .card__img::after,
+    .grade--auto .card__img::after {
+        background: rgba(7, 9, 12, .62);
+    }
+}
+
+.grade--galeria .card__link:focus-visible,
+.grade--auto .card__link:focus-visible {
+    outline-color: #e4e7eb;
+}
+
+.grade--galeria .card:hover,
+.grade--galeria .card:focus-within,
+.grade--auto .card:hover,
+.grade--auto .card:focus-within {
+    border-color: #737c88;
+    box-shadow:
+        0 0 0 1px rgba(165, 172, 183, .28),
+        0 20px 48px rgba(0, 0, 0, .42);
 }
