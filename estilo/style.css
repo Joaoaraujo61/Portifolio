@@ -2344,3 +2344,105 @@ body > * {
         width: clamp(185px, 49vw, 225px);
     }
 }
+
+
+/* ---------- Correção do layout do cabeçalho da página Sobre ---------- */
+/* Evita que a composição em duas colunas ultrapasse a largura disponível. */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+.pagina-titulo--sobre {
+    width: 100%;
+    max-width: var(--largura);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+    align-items: center;
+    column-gap: clamp(24px, 4vw, 64px);
+}
+.pagina-titulo--sobre .pagina-titulo__texto {
+    width: 100%;
+    min-width: 0;
+}
+.pagina-titulo--sobre .pagina-titulo__texto h1 {
+    max-width: 100%;
+}
+.pagina-titulo--sobre .pagina-titulo__texto p {
+    width: 100%;
+    max-width: 42rem;
+    overflow-wrap: break-word;
+}
+.pagina-titulo--sobre .retrato--sobre {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: min(100%, 340px);
+    max-width: 340px;
+    min-width: 0;
+    justify-self: end;
+    align-self: center;
+    margin: 0;
+    transform: none;
+    opacity: .92;
+}
+@media (max-width: 900px) and (min-width: 761px) {
+    .pagina-titulo--sobre {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 29vw);
+        column-gap: 24px;
+    }
+    .pagina-titulo--sobre .retrato--sobre {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+@media (max-width: 760px) {
+    .pagina-titulo--sobre {
+        display: block;
+        min-height: 0;
+        padding-top: 48px;
+        padding-bottom: 36px;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    .pagina-titulo--sobre .pagina-titulo__texto {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+    }
+    .pagina-titulo--sobre .retrato--sobre {
+        position: absolute;
+        z-index: 1;
+        top: 18px;
+        right: 0;
+        bottom: auto;
+        left: auto;
+        width: clamp(220px, 48vw, 300px);
+        max-width: 68%;
+        min-width: 0;
+        margin: 0;
+        opacity: .36;
+        pointer-events: none;
+    }
+    .pagina-titulo--sobre .pagina-titulo__texto h1,
+    .pagina-titulo--sobre .pagina-titulo__texto p {
+        position: relative;
+        z-index: 2;
+    }
+    .pagina-titulo--sobre .pagina-titulo__texto p {
+        padding-right: 0;
+    }
+}
+@media (max-width: 560px) {
+    .pagina-titulo--sobre {
+        padding-top: 42px;
+        padding-bottom: 30px;
+    }
+    .pagina-titulo--sobre .retrato--sobre {
+        top: 12px;
+        right: -6px;
+        width: clamp(205px, 54vw, 255px);
+        max-width: 72%;
+        opacity: .32;
+    }
+}
