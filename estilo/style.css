@@ -1493,26 +1493,25 @@ body > * {
 
 /* ---------- Composição dos projetos em destaque na home ---------- */
 .secao--projetos-home {
-    width: min(100% - 48px, 1440px);
-    max-width: 1440px;
+    width: calc(100% - 48px);
+    max-width: 1680px;
     padding-inline: 0;
     margin-inline: auto;
 }
 
 .secao--projetos-home .secao__cabecalho {
-    max-width: 1320px;
+    width: 100%;
     margin-inline: auto;
     padding-inline: 12px;
 }
 
 .secao--projetos-home .grade--galeria {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: .88fr 1fr 1.16fr 1fr .88fr;
     align-items: center;
-    justify-content: stretch;
-    gap: clamp(14px, 2vw, 28px);
+    gap: clamp(12px, 1.6vw, 26px);
     width: 100%;
-    padding: 28px 12px 38px;
+    padding: 34px 12px 42px;
     overflow: visible;
     scroll-snap-type: none;
 }
@@ -1521,34 +1520,44 @@ body > * {
     width: 100%;
     min-width: 0;
     margin: 0;
-    transform: scale(.97);
+    transform: scale(.94);
     transform-origin: center;
-}
-
-.secao--projetos-home .grade--galeria .card:first-child {
-    z-index: 2;
-    transform: translateY(-7px) scale(1.035);
 }
 
 .secao--projetos-home .grade--galeria .card:nth-child(2),
 .secao--projetos-home .grade--galeria .card:nth-child(4) {
-    transform: translateY(5px) scale(.97);
+    transform: scale(1);
 }
 
 .secao--projetos-home .grade--galeria .card:nth-child(3) {
-    transform: translateY(1px) scale(.97);
+    z-index: 2;
+    transform: translateY(-10px) scale(1.09);
+    border-color: var(--laranja-borda);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, .3), 0 0 0 1px rgba(213, 139, 101, .13);
 }
 
 .secao--projetos-home .grade--galeria .card:hover,
 .secao--projetos-home .grade--galeria .card:focus-within {
+    z-index: 5;
     transform: translateY(-9px) scale(1.045);
 }
 
-.secao--projetos-home .grade--galeria .card__img {
-    aspect-ratio: 5 / 4;
+.secao--projetos-home .grade--galeria .card:nth-child(3):hover,
+.secao--projetos-home .grade--galeria .card:nth-child(3):focus-within {
+    transform: translateY(-14px) scale(1.12);
 }
 
-@media (max-width: 900px) {
+.secao--projetos-home .grade--galeria .card__img {
+    aspect-ratio: 1 / 1;
+}
+
+/* Em telas menores, a hierarquia deixa de alterar o tamanho dos cards
+   para preservar colunas equilibradas e evitar rolagem horizontal. */
+@media (max-width: 1100px) {
+    .secao--projetos-home {
+        width: calc(100% - 40px);
+    }
+
     .secao--projetos-home .grade--galeria {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
@@ -1556,16 +1565,21 @@ body > * {
     }
 
     .secao--projetos-home .grade--galeria .card,
-    .secao--projetos-home .grade--galeria .card:first-child,
     .secao--projetos-home .grade--galeria .card:nth-child(2),
     .secao--projetos-home .grade--galeria .card:nth-child(3),
-    .secao--projetos-home .grade--galeria .card:nth-child(4) {
+    .secao--projetos-home .grade--galeria .card:nth-child(4),
+    .secao--projetos-home .grade--galeria .card:nth-child(5) {
         transform: none;
     }
 
     .secao--projetos-home .grade--galeria .card:hover,
     .secao--projetos-home .grade--galeria .card:focus-within {
         transform: translateY(-5px);
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(3) {
+        border-color: var(--laranja-borda);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, .22), 0 0 0 1px rgba(213, 139, 101, .10);
     }
 }
 
