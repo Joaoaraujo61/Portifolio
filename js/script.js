@@ -129,6 +129,7 @@ if (modal) {
 }
 
 
+
 /* ---------- Luz ambiente que acompanha o ponteiro ---------- */
 (() => {
     const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -136,24 +137,20 @@ if (modal) {
 
     if (movimentoReduzido || !dispositivoComPonteiro) return;
 
-    const luz = document.createElement("div");
-    luz.className = "cursor-luz";
-    luz.setAttribute("aria-hidden", "true");
-    document.body.appendChild(luz);
-
-    let alvoX = window.innerWidth / 2;
-    let alvoY = window.innerHeight / 2;
+    let alvoX = window.innerWidth * 0.5;
+    let alvoY = window.innerHeight * 0.35;
     let atualX = alvoX;
     let atualY = alvoY;
     let animacaoAtiva = false;
 
     function animar() {
-        atualX += (alvoX - atualX) * 0.085;
-        atualY += (alvoY - atualY) * 0.085;
+        atualX += (alvoX - atualX) * 0.10;
+        atualY += (alvoY - atualY) * 0.10;
 
-        luz.style.transform = `translate3d(${atualX}px, ${atualY}px, 0) translate(-50%, -50%)`;
+        document.documentElement.style.setProperty("--luz-x", `${atualX}px`);
+        document.documentElement.style.setProperty("--luz-y", `${atualY}px`);
 
-        if (Math.abs(alvoX - atualX) > 0.5 || Math.abs(alvoY - atualY) > 0.5) {
+        if (Math.abs(alvoX - atualX) > 0.4 || Math.abs(alvoY - atualY) > 0.4) {
             requestAnimationFrame(animar);
         } else {
             animacaoAtiva = false;
@@ -165,7 +162,7 @@ if (modal) {
 
         alvoX = evento.clientX;
         alvoY = evento.clientY;
-        luz.classList.add("is-visivel");
+        document.body.classList.add("luz-ativa");
 
         if (!animacaoAtiva) {
             animacaoAtiva = true;
@@ -174,6 +171,6 @@ if (modal) {
     }, { passive: true });
 
     document.documentElement.addEventListener("pointerleave", () => {
-        luz.classList.remove("is-visivel");
+        document.body.classList.remove("luz-ativa");
     });
 })();
