@@ -2288,3 +2288,59 @@ body > * {
         flex: 0 1 auto;
     }
 }
+
+
+/* ---------- Refinos de navegação, cards e retrato responsivo ---------- */
+.menu__marca {
+    font-size: 1rem;
+}
+.menu__links a {
+    font-size: 1.02rem;
+}
+.card,
+.grade--galeria .card,
+.grade--auto .card {
+    border-radius: 9px;
+}
+.grade--galeria .card__img,
+.grade--auto .card__img {
+    border-radius: inherit;
+}
+@media (max-width: 760px) {
+    .retrato {
+        width: clamp(205px, 43vw, 290px);
+    }
+    .retrato--sobre {
+        width: clamp(205px, 43vw, 275px);
+    }
+}
+@media (max-width: 560px) {
+    .menu__marca {
+        font-size: .9rem;
+        gap: 6px;
+    }
+    .menu__links {
+        gap: clamp(10px, 2.8vw, 18px);
+    }
+    .menu__links a {
+        font-size: .9rem;
+    }
+    .menu .botao--curriculo {
+        gap: 6px;
+        padding: 8px 9px;
+        font-size: .82rem;
+    }
+    .menu .botao--curriculo span {
+        display: inline;
+    }
+    .menu .botao--curriculo svg {
+        width: 16px;
+        height: 16px;
+    }
+    .retrato {
+        width: clamp(185px, 49vw, 235px);
+    }
+    .retrato--sobre {
+        width: clamp(185px, 49vw, 225px);
+    }
+}
