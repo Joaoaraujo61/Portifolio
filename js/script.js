@@ -2,7 +2,7 @@
 const projetos = {
     sigcon: {
         imagemCapa: "assets/projetos/sigcon-capa.png",
-        imagemModal: "assets/projetos/sigcon-modal.png",
+        imagemModal: "assets/projetos/sigcon-capa.png",
         capa: "sigcon",
         titulo: "SIGCON — Sistema de Gerenciamento de Contratos",
         contexto: "Projeto profissional • Desenvolvimento em equipe",
@@ -15,7 +15,7 @@ const projetos = {
     },
     beebop: {
         imagemCapa: "assets/projetos/beebop-capa.png",
-        imagemModal: "assets/projetos/beebop-modal.png",
+        imagemModal: "assets/projetos/beebop-capa.png",
         capa: "beebop",
         titulo: "BeeBop — Plataforma de descoberta musical",
         contexto: "Projeto final • Programa Transforma-se (Serasa + Senac)",
@@ -30,7 +30,7 @@ const projetos = {
     },
     opencampus: {
         imagemCapa: "assets/projetos/open-campus-capa.png",
-        imagemModal: "assets/projetos/open-campus-modal.png",
+        imagemModal: "assets/projetos/open-campus-capa.png",
         capa: "opencampus",
         titulo: "Open Campus — UnDF Conecta",
         contexto: "Hackathon UnDF Conecta 2026 • Projeto colaborativo",
@@ -45,7 +45,7 @@ const projetos = {
     },
     hermes: {
         imagemCapa: "assets/projetos/hermes-control-center-capa.png",
-        imagemModal: "assets/projetos/hermes-control-center-modal.png",
+        imagemModal: "assets/projetos/hermes-control-center-capa.png",
         capa: "hermes",
         titulo: "Hermes Network Control Center",
         contexto: "Projeto pessoal • Dashboard de monitoramento",
@@ -60,7 +60,7 @@ const projetos = {
     },
     rota: {
         imagemCapa: "assets/projetos/rota-de-fuga-capa.png",
-        imagemModal: "assets/projetos/rota-de-fuga-modal.png",
+        imagemModal: "assets/projetos/rota-de-fuga-capa.png",
         capa: "rota",
         titulo: "Rota de Fuga",
         contexto: "Projeto acadêmico • Projeto Aplicado II (UnDF)",
@@ -75,7 +75,7 @@ const projetos = {
     },
     eventos: {
         imagemCapa: "assets/projetos/gerenciador-eventos-capa.png",
-        imagemModal: "assets/projetos/gerenciador-eventos-modal.png",
+        imagemModal: "assets/projetos/gerenciador-eventos-capa.png",
         capa: "eventos",
         titulo: "Sistema de Gerenciamento de Eventos",
         contexto: "Projeto acadêmico • Desenvolvimento de Sistemas (Senac)",
@@ -89,11 +89,11 @@ const projetos = {
         ]
     },
     ytdw: {
-        imagemCapa: "assets/ytdw.png",
-        imagemModal: "assets/ytdw.png",
+        imagemCapa: "assets/projetos/baixador-de-videos-capa.png",
+        imagemModal: "assets/projetos/baixador-de-videos-capa.png",
         titulo: "Baixador de Vídeos",
         contexto: "Projeto pessoal",
-        imagem: "assets/ytdw.png",
+        imagem: "assets/projetos/baixador-de-videos-capa.png",
         alt: "Tela do Baixador de Vídeos com barra de progresso",
         texto: "Aplicação para baixar vídeos do YouTube, feita com Node.js e a biblioteca yt-dlp-exec. Depois do download, o timestamp do arquivo salvo é atualizado.",
         praticei: [
@@ -107,11 +107,11 @@ const projetos = {
         ]
     },
     bot: {
-        imagemCapa: "assets/bot-telegram.png",
-        imagemModal: "assets/bot-telegram.png",
+        imagemCapa: "assets/projetos/bot-capa.png",
+        imagemModal: "assets/projetos/bot-capa.png",
         titulo: "Bot Telegram",
         contexto: "Projeto de extensão",
-        imagem: "assets/bot-telegram.png",
+        imagem: "assets/projetos/bot-capa.png",
         alt: "Conversa com o Bot do Telegram",
         texto: "Bot do Telegram criado como projeto de extensão. Ele usa a API do Telegram para receber e responder mensagens e foi publicado em hospedagem online.",
         praticei: [
@@ -125,11 +125,11 @@ const projetos = {
         ]
     },
     conv: {
-        imagemCapa: "assets/conversor.png",
-        imagemModal: "assets/conversor.png",
+        imagemCapa: "assets/projetos/conversor-de-moedas-capa.png",
+        imagemModal: "assets/projetos/conversor-de-moedas-capa.png",
         titulo: "Conversor de Moedas",
         contexto: "Desafio do Oracle Next Education",
-        imagem: "assets/conversor.png",
+        imagem: "assets/projetos/conversor-de-moedas-capa.png",
         alt: "Tela do conversor de moedas",
         texto: "Conversor de moedas em Java que consulta uma API de câmbio. Foi desenvolvido durante a formação Oracle Next Education (ONE).",
         praticei: [
@@ -142,11 +142,11 @@ const projetos = {
         ]
     },
     login: {
-        imagemCapa: "assets/login.png",
-        imagemModal: "assets/login.png",
+        imagemCapa: "assets/projetos/login-responsivo-capa.png",
+        imagemModal: "assets/projetos/login-responsivo-capa.png",
         titulo: "Login Responsivo",
         contexto: "Projeto de front-end",
-        imagem: "assets/login.png",
+        imagem: "assets/projetos/login-responsivo-capa.png",
         alt: "Tela de login responsiva",
         texto: "Tela de login feita só com front-end, que se adapta a celular e desktop usando media queries em CSS.",
         praticei: [
@@ -159,11 +159,11 @@ const projetos = {
         ]
     },
     calc: {
-        imagemCapa: "assets/calculator.png",
-        imagemModal: "assets/calculator.png",
+        imagemCapa: "assets/projetos/calculadora-capa.png",
+        imagemModal: "assets/projetos/calculadora-capa.png",
         titulo: "Calculadora",
         contexto: "Projeto de estudo",
-        imagem: "assets/calculator.png",
+        imagem: "assets/projetos/calculadora-capa.png",
         alt: "Calculadora simples no navegador",
         texto: "Calculadora simples feita com HTML, CSS e JavaScript, rodando direto no navegador.",
         praticei: [
