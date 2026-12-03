@@ -3000,11 +3000,11 @@ body {
         justify-content: flex-start;
         gap: 0;
         width: 100%;
-        padding: 42px 19% 48px;
+        padding: 42px 19vw 48px;
         overflow-x: auto;
         overflow-y: visible;
         scroll-snap-type: x mandatory;
-        scroll-padding-inline: 19%;
+        scroll-padding-inline: 19vw;
         overscroll-behavior-x: contain;
         scrollbar-width: none;
         -ms-overflow-style: none;
@@ -3018,8 +3018,8 @@ body {
     .secao--projetos-home .grade--galeria .card,
     .secao--projetos-home .grade--galeria .card:nth-child(n) {
         position: relative;
-        flex: 0 0 62%;
-        width: 62%;
+        flex: 0 0 62vw;
+        width: 62vw;
         min-width: 0;
         max-width: none;
         aspect-ratio: 1 / 1;
@@ -3070,14 +3070,14 @@ body {
 
 @media (max-width: 600px) {
     .secao--projetos-home .grade--galeria {
-        padding: 34px 19% 40px;
-        scroll-padding-inline: 19%;
+        padding: 34px 19vw 40px;
+        scroll-padding-inline: 19vw;
     }
 
     .secao--projetos-home .grade--galeria .card,
     .secao--projetos-home .grade--galeria .card:nth-child(n) {
-        flex-basis: 62%;
-        width: 62%;
+        flex-basis: 62vw;
+        width: 62vw;
     }
 }
 
