@@ -2829,3 +2829,53 @@ body {
         background: rgba(15, 47, 75, .58);
     }
 }
+
+
+/* ---------- Camada real de leitura: compartilhada por todos os cards ---------- */
+/* Um elemento próprio evita conflitos com pseudo-elementos decorativos das capas. */
+.grade--galeria .card__img::after,
+.grade--auto .card__img::after {
+    content: none !important;
+    display: none !important;
+}
+
+.grade--galeria .card__overlay,
+.grade--auto .card__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    border-radius: inherit;
+    background: rgba(15, 47, 75, .76);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .55s ease;
+}
+
+.grade--galeria .card:hover .card__overlay,
+.grade--galeria .card:focus-within .card__overlay,
+.grade--auto .card:hover .card__overlay,
+.grade--auto .card:focus-within .card__overlay {
+    opacity: 1;
+}
+
+.grade--galeria .card__link,
+.grade--auto .card__link {
+    z-index: 2;
+    color: #fff;
+}
+
+@media (hover: none) {
+    .grade--galeria .card__overlay,
+    .grade--auto .card__overlay {
+        opacity: 1;
+        background: rgba(15, 47, 75, .58);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grade--galeria .card__overlay,
+    .grade--auto .card__overlay {
+        transition: none;
+    }
+}
