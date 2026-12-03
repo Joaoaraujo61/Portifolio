@@ -1,6 +1,7 @@
 /* Dados dos projetos exibidos no modal. Para editar um texto ou link, altere aqui. */
 const projetos = {
     sigcon: {
+        categorias: "fullstack colaborativo",
         imagemCapa: "assets/projetos/sigcon-capa.png",
         imagemModal: "assets/projetos/sigcon-capa.png",
         capa: "sigcon",
@@ -14,6 +15,7 @@ const projetos = {
         links: []
     },
     beebop: {
+        categorias: "colaborativo",
         imagemCapa: "assets/projetos/beebop-capa.png",
         imagemModal: "assets/projetos/beebop-capa.png",
         capa: "beebop",
@@ -29,6 +31,7 @@ const projetos = {
         ]
     },
     opencampus: {
+        categorias: "fullstack colaborativo",
         imagemCapa: "assets/projetos/open-campus-capa.png",
         imagemModal: "assets/projetos/open-campus-capa.png",
         capa: "opencampus",
@@ -44,6 +47,7 @@ const projetos = {
         ]
     },
     hermes: {
+        categorias: "frontend",
         imagemCapa: "assets/projetos/hermes-control-center-capa.png",
         imagemModal: "assets/projetos/hermes-control-center-capa.png",
         capa: "hermes",
@@ -59,6 +63,7 @@ const projetos = {
         ]
     },
     rota: {
+        categorias: "desktop colaborativo",
         imagemCapa: "assets/projetos/rota-de-fuga-capa.png",
         imagemModal: "assets/projetos/rota-de-fuga-capa.png",
         capa: "rota",
@@ -74,6 +79,7 @@ const projetos = {
         ]
     },
     eventos: {
+        categorias: "fullstack backend",
         imagemCapa: "assets/projetos/gerenciador-eventos-capa.png",
         imagemModal: "assets/projetos/gerenciador-eventos-capa.png",
         capa: "eventos",
@@ -89,6 +95,7 @@ const projetos = {
         ]
     },
     ytdw: {
+        categorias: "backend",
         imagemCapa: "assets/projetos/baixador-de-videos-capa.png",
         imagemModal: "assets/projetos/baixador-de-videos-capa.png",
         titulo: "Baixador de Vídeos",
@@ -107,6 +114,7 @@ const projetos = {
         ]
     },
     bot: {
+        categorias: "backend",
         imagemCapa: "assets/projetos/bot-capa.png",
         imagemModal: "assets/projetos/bot-capa.png",
         titulo: "Bot Telegram",
@@ -125,6 +133,7 @@ const projetos = {
         ]
     },
     conv: {
+        categorias: "backend",
         imagemCapa: "assets/projetos/conversor-de-moedas-capa.png",
         imagemModal: "assets/projetos/conversor-de-moedas-capa.png",
         titulo: "Conversor de Moedas",
@@ -142,6 +151,7 @@ const projetos = {
         ]
     },
     login: {
+        categorias: "frontend",
         imagemCapa: "assets/projetos/login-responsivo-capa.png",
         imagemModal: "assets/projetos/login-responsivo-capa.png",
         titulo: "Login Responsivo",
@@ -159,6 +169,7 @@ const projetos = {
         ]
     },
     calc: {
+        categorias: "frontend",
         imagemCapa: "assets/projetos/calculadora-capa.png",
         imagemModal: "assets/projetos/calculadora-capa.png",
         titulo: "Calculadora",
@@ -176,6 +187,39 @@ const projetos = {
         ]
     }
 };
+
+
+/* ---------- Componente reutilizável de card de projeto ---------- */
+const projetosEmDestaque = ["beebop", "opencampus", "sigcon", "hermes", "rota"];
+
+function criarCardProjeto(chave, projeto) {
+    const classeCapa = projeto.capa ? ` project-cover project-cover--${projeto.capa}` : "";
+    const imagem = projeto.imagemCapa
+        ? `<img src="${projeto.imagemCapa}" alt="${projeto.alt || `Capa do projeto ${projeto.titulo}`}" loading="lazy">`
+        : "";
+    const categorias = projeto.categorias || "";
+
+    return `
+        <article class="card" data-categoria="${categorias}">
+            <div class="card__img${classeCapa}">
+                ${imagem}
+                <button type="button" class="card__link" data-projeto="${chave}" aria-haspopup="dialog">${projeto.nomeCard || projeto.tituloCard || projeto.titulo.split(" — ")[0]}</button>
+            </div>
+        </article>`;
+}
+
+function renderizarCardsProjetos() {
+    document.querySelectorAll("[data-projetos]").forEach((grade) => {
+        const modo = grade.dataset.projetos;
+        const chaves = modo === "destaques" ? projetosEmDestaque : Object.keys(projetos);
+        grade.innerHTML = chaves
+            .filter((chave) => projetos[chave])
+            .map((chave) => criarCardProjeto(chave, projetos[chave]))
+            .join("");
+    });
+}
+
+renderizarCardsProjetos();
 
 const ICONE_GITHUB = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 const ICONE_EXTERNO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
@@ -220,21 +264,6 @@ function montarModal(p) {
             <div class="hero__acoes modal__links">${links}</div>
         </div>`;
 }
-
-/* Renderiza a imagem de capa configurada para cada projeto.
-   Quando o arquivo ainda não existe, preserva a capa gráfica como fallback. */
-document.querySelectorAll("#grade-projetos [data-projeto]").forEach((botao) => {
-    const projeto = projetos[botao.dataset.projeto];
-    const quadro = botao.closest(".card__img");
-    if (!projeto?.imagemCapa || !quadro) return;
-
-    const img = quadro.querySelector("img") || document.createElement("img");
-    img.src = projeto.imagemCapa;
-    if (!img.hasAttribute("alt")) img.alt = "";
-    img.loading = "lazy";
-    img.addEventListener("error", () => img.remove(), { once: true });
-    if (!img.parentElement) quadro.prepend(img);
-});
 
 document.querySelectorAll("[data-projeto]").forEach((botao) => {
     botao.addEventListener("click", () => {
