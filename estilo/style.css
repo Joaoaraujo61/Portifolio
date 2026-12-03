@@ -2879,3 +2879,108 @@ body {
         transition: none;
     }
 }
+
+
+/* ---------- Responsividade refinada dos projetos em destaque ---------- */
+/* Tablet: três cards na primeira linha e dois centralizados na segunda. */
+@media (min-width: 761px) and (max-width: 1100px) {
+    .secao--projetos-home {
+        width: calc(100% - 48px);
+    }
+
+    .secao--projetos-home .grade--galeria {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        column-gap: clamp(12px, 2vw, 22px);
+        row-gap: 22px;
+        padding: 30px 4px 38px;
+    }
+
+    .secao--projetos-home .grade--galeria .card {
+        grid-column: span 2;
+        width: 100%;
+        max-width: none;
+        aspect-ratio: 1 / 1;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+}
+
+/* Celulares e tablets estreitos: grade em duas colunas, com o quinto card
+   centralizado em vez de deixá-lo sozinho e desalinhado na última linha. */
+@media (min-width: 481px) and (max-width: 760px) {
+    .secao--projetos-home {
+        width: calc(100% - 36px);
+    }
+
+    .secao--projetos-home .grade--galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 24px 0 32px;
+    }
+
+    .secao--projetos-home .grade--galeria .card,
+    .secao--projetos-home .grade--galeria .card:nth-child(n) {
+        grid-column: auto;
+        width: 100%;
+        max-width: none;
+        aspect-ratio: 1 / 1;
+        transform: none;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(5) {
+        grid-column: 1 / -1;
+        width: calc(50% - 7px);
+        justify-self: center;
+    }
+
+    .secao--projetos-home .grade--galeria .card:hover,
+    .secao--projetos-home .grade--galeria .card:focus-within {
+        transform: translateY(-3px);
+    }
+}
+
+/* Celulares: cards panorâmicos para aproveitar melhor a largura disponível,
+   sem transformar a seção em uma sequência de blocos excessivamente altos. */
+@media (max-width: 480px) {
+    .secao--projetos-home {
+        width: calc(100% - 32px);
+    }
+
+    .secao--projetos-home .secao__cabecalho {
+        padding-inline: 0;
+        gap: 12px;
+        align-items: end;
+    }
+
+    .secao--projetos-home .grade--galeria {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 20px 0 28px;
+    }
+
+    .secao--projetos-home .grade--galeria .card,
+    .secao--projetos-home .grade--galeria .card:nth-child(n) {
+        grid-column: auto;
+        width: 100%;
+        max-width: 420px;
+        aspect-ratio: 16 / 10;
+        justify-self: center;
+        transform: none;
+    }
+
+    .secao--projetos-home .grade--galeria .card:hover,
+    .secao--projetos-home .grade--galeria .card:focus-within {
+        transform: translateY(-2px);
+    }
+
+    .secao--projetos-home .grade--galeria .card__link {
+        padding: 18px;
+        font-size: clamp(1rem, 4vw, 1.2rem);
+    }
+}
