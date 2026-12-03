@@ -2653,80 +2653,68 @@ body {
 
 
 
-/* ---------- Galeria da Home: hierarquia restaurada e foco consistente ---------- */
+/* ---------- Galeria da Home: cards uniformes e destaque por elevação ---------- */
 @media (min-width: 1101px) {
     .secao--projetos-home .grade--galeria {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        align-items: center;
+        align-items: stretch;
         gap: clamp(10px, 1.35vw, 22px);
-        padding-top: 62px;
-        padding-bottom: 66px;
+        padding-top: 46px;
+        padding-bottom: 52px;
     }
 
     .secao--projetos-home .grade--galeria .card {
         min-width: 0;
-        height: auto;
+        height: 100%;
+        align-self: stretch;
+        transform: translateY(0);
         transform-origin: center center;
         transition:
             transform .62s cubic-bezier(.2, .68, .2, 1),
-            opacity .5s ease,
             box-shadow .52s ease,
             border-color .45s ease;
         will-change: transform;
     }
 
-    /* Escadinha inicial: laterais baixas, intermediários médios e centro elevado. */
-    .secao--projetos-home .grade--galeria .card:nth-child(1),
-    .secao--projetos-home .grade--galeria .card:nth-child(5) {
-        z-index: 1;
-        transform: translateY(25px) scale(.91);
-    }
-
-    .secao--projetos-home .grade--galeria .card:nth-child(2),
-    .secao--projetos-home .grade--galeria .card:nth-child(4) {
-        z-index: 2;
-        transform: translateY(-2px) scale(.98);
-    }
-
+    /* Todos os cards conservam as mesmas dimensões; o principal apenas se eleva. */
     .secao--projetos-home .grade--galeria .card:nth-child(3) {
         z-index: 3;
-        transform: translateY(-30px) scale(1.075);
+        transform: translateY(-26px);
         border-color: var(--laranja-borda);
         box-shadow: 0 24px 58px rgba(0, 0, 0, .34), 0 0 0 1px var(--laranja-borda);
     }
 
-    /* Em foco, todos os vizinhos recuam para uma escala única e uniforme. */
-    .secao--projetos-home .grade--galeria:has(.card:hover) .card:not(:hover) {
-        z-index: 1;
-        transform: scale(.82);
-        opacity: .7;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, .24);
-    }
-
-    .secao--projetos-home .grade--galeria .card:hover {
-        z-index: 12;
-        transform: scale(1.16);
-        opacity: 1;
-        border-color: var(--laranja);
-        box-shadow: 0 28px 64px rgba(0, 0, 0, .5), 0 0 0 1px var(--laranja-borda);
-    }
-
-    /* A capa ocupa o quadro inteiro sem recorte lateral nem faixas vazias. */
     .secao--projetos-home .grade--galeria .card__img {
         width: 100%;
         aspect-ratio: 1 / 1;
         height: auto;
     }
 
+    /* O card sob o cursor assume o mesmo destaque, sem aumentar nem deformar. */
+    .secao--projetos-home .grade--galeria:has(.card:hover) .card:nth-child(3):not(:hover),
+    .secao--projetos-home .grade--galeria:has(.card:focus-within) .card:nth-child(3):not(:focus-within) {
+        transform: translateY(0);
+        border-color: var(--borda);
+        box-shadow: 0 16px 42px rgba(0, 0, 0, .22);
+    }
+
+    .secao--projetos-home .grade--galeria .card:hover,
+    .secao--projetos-home .grade--galeria .card:focus-within {
+        z-index: 12;
+        transform: translateY(-26px);
+        border-color: var(--laranja);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, .5), 0 0 0 1px var(--laranja-borda);
+    }
+
     .secao--projetos-home .grade--galeria .card__img img {
-        /* Preserva a proporção original; pode recortar as bordas, nunca deformar. */
         object-fit: cover;
         object-position: center;
         transform: none;
         transition: filter .45s ease;
     }
 
-    .secao--projetos-home .grade--galeria .card:hover .card__img img {
+    .secao--projetos-home .grade--galeria .card:hover .card__img img,
+    .secao--projetos-home .grade--galeria .card:focus-within .card__img img {
         transform: none;
         filter: saturate(1.06);
     }
@@ -2744,4 +2732,3 @@ body {
         transition: none;
     }
 }
-
