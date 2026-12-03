@@ -2599,3 +2599,55 @@ body {
         will-change: auto;
     }
 }
+
+
+/* ---------- Galeria da Home: foco quadrado e dimensões consistentes ---------- */
+@media (min-width: 1101px) {
+    .secao--projetos-home .grade--galeria {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: stretch;
+        gap: clamp(10px, 1.25vw, 20px);
+    }
+
+    .secao--projetos-home .grade--galeria .card {
+        height: 100%;
+        transform: scale(.94);
+        transition:
+            transform .58s cubic-bezier(.2, .68, .2, 1),
+            opacity .48s ease,
+            box-shadow .5s ease,
+            border-color .5s ease;
+        will-change: transform;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(n) {
+        transform: scale(.94);
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(3) {
+        transform: scale(1.02);
+    }
+
+    .secao--projetos-home .grade--galeria:has(.card:hover) .card:not(:hover),
+    .secao--projetos-home .grade--galeria:has(.card:focus-within) .card:not(:focus-within) {
+        z-index: 1;
+        transform: scale(.82);
+        opacity: .72;
+    }
+
+    .secao--projetos-home .grade--galeria .card:hover,
+    .secao--projetos-home .grade--galeria .card:focus-within {
+        z-index: 12;
+        transform: scale(1.14);
+        opacity: 1;
+        border-color: var(--laranja);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, .5), 0 0 0 1px var(--laranja-borda);
+    }
+
+    .secao--projetos-home .grade--galeria .card:hover .card__img,
+    .secao--projetos-home .grade--galeria .card:focus-within .card__img {
+        aspect-ratio: 1 / 1;
+        transition: aspect-ratio .58s ease;
+    }
+}
+
