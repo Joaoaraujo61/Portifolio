@@ -2464,3 +2464,43 @@ body {
     top: -1.449%;
     max-width: none;
 }
+
+
+/* ---------- Capas sem screenshot: seguem o padrão do card Bot Telegram ---------- */
+/* Retira apenas os ornamentos próprios das capas sintéticas. Cards com imagens
+   reais (incluindo Bot Telegram) mantêm intactos máscara, zoom e título. */
+.grade--galeria .card__img.project-cover::before,
+.grade--auto .card__img.project-cover::before,
+.grade--galeria .card__img.project-cover::after,
+.grade--auto .card__img.project-cover::after {
+    content: none;
+    display: none;
+}
+.grade--galeria .card__img.project-cover,
+.grade--auto .card__img.project-cover {
+    background: var(--superficie-2);
+}
+/* O modal mantém o mesmo quadro de imagem, recorte e dimensões do Bot Telegram. */
+.modal__img--capa {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--superficie-2);
+}
+.modal__img--capa::before,
+.modal__img--capa::after {
+    content: none;
+    display: none;
+}
+.modal__img--capa span {
+    max-width: 80%;
+    color: var(--texto-suave);
+    font-family: var(--fonte-titulos);
+    font-size: clamp(1rem, 2.6vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+}
