@@ -228,13 +228,12 @@ document.querySelectorAll("#grade-projetos [data-projeto]").forEach((botao) => {
     const quadro = botao.closest(".card__img");
     if (!projeto?.imagemCapa || !quadro) return;
 
-    const img = document.createElement("img");
+    const img = quadro.querySelector("img") || document.createElement("img");
     img.src = projeto.imagemCapa;
-    img.alt = "";
+    if (!img.hasAttribute("alt")) img.alt = "";
     img.loading = "lazy";
-    img.setAttribute("aria-hidden", "true");
     img.addEventListener("error", () => img.remove(), { once: true });
-    quadro.prepend(img);
+    if (!img.parentElement) quadro.prepend(img);
 });
 
 document.querySelectorAll("[data-projeto]").forEach((botao) => {
