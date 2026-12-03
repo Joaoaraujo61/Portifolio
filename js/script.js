@@ -272,22 +272,39 @@ function montarModal(p) {
         </div>`;
 }
 
-document.querySelectorAll("[data-projeto]").forEach((botao) => {
-    botao.addEventListener("click", () => {
-        const dados = projetos[botao.dataset.projeto];
-        if (!dados || !modal) return;
-        montarModal(dados);
-        modal.showModal();
-        modal.scrollTop = 0;
-        document.body.classList.add("modal-aberto");
-    });
+/* Delegação de eventos: continua funcionando mesmo após atualizar o conteúdo da grade. */
+document.addEventListener("click", (evento) => {
+    const botao = evento.target.closest?.("[data-projeto]");
+    if (!botao || !modal) return;
+
+    const dados = projetos[botao.dataset.projeto];
+    if (!dados) return;
+
+    montarModal(dados);
+    modal.showModal();
+    modal.scrollTop = 0;
+    document.body.classList.add("modal-aberto");
 });
 
 if (modal) {
-    modal.addEventListener("click", (e) => {
-        if (e.target === modal || e.target.closest(".modal__fechar")) modal.close();
+    modal.addEventListener("click", (evento) => {
+        if (evento.target === modal || evento.target.closest?.(".modal__fechar")) {
+            modal.close();
+        }
     });
-    modal.addEventListener("close", () => document.body.classList.remove("modal-aberto"));
+
+    modal.addEventListener("close", () => {
+        document.body.classList.remove("modal-aberto");
+
+        /* O dialog devolve o foco ao botão que o abriu. Removê-lo evita
+           que :focus-within mantenha um card preso no estado de destaque. */
+        requestAnimationFrame(() => {
+            const elementoFocado = document.activeElement;
+            if (elementoFocado?.matches?.(".card__link")) {
+                elementoFocado.blur();
+            }
+        });
+    });
 }
 
 
