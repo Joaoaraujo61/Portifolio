@@ -1,6 +1,7 @@
 /* Dados dos projetos exibidos no modal. Para editar um texto ou link, altere aqui. */
 const projetos = {
     sigcon: {
+        capa: "sigcon",
         titulo: "SIGCON — Sistema de Gerenciamento de Contratos",
         contexto: "Projeto profissional • Desenvolvimento em equipe",
         texto: "Sistema desenvolvido para apoiar a gestão e o acompanhamento de contratos administrativos do SENAC. A proposta é centralizar informações que antes eram controladas em planilhas e listas, facilitando consultas, acompanhamento de prazos e organização dos registros.",
@@ -11,6 +12,7 @@ const projetos = {
         links: []
     },
     beebop: {
+        capa: "beebop",
         titulo: "BeeBop — Plataforma de descoberta musical",
         contexto: "Projeto final • Programa Transforma-se (Serasa + Senac)",
         texto: "Catálogo web de músicas que permite pesquisar artistas, álbuns e faixas, ouvir prévias, avaliar, comentar e salvar favoritos. O projeto também reúne rankings, notícias e busca de letras, conectando diferentes fontes de dados musicais.",
@@ -23,6 +25,7 @@ const projetos = {
         ]
     },
     opencampus: {
+        capa: "opencampus",
         titulo: "Open Campus — UnDF Conecta",
         contexto: "Hackathon UnDF Conecta 2026 • Projeto colaborativo",
         texto: "Plataforma web criada para aproximar a universidade de sua comunidade acadêmica, reunindo ferramentas de participação, comunicação e avaliação institucional.",
@@ -35,6 +38,7 @@ const projetos = {
         ]
     },
     hermes: {
+        capa: "hermes",
         titulo: "Hermes Network Control Center",
         contexto: "Projeto pessoal • Dashboard de monitoramento",
         texto: "Dashboard visual para acompanhar a rede de agentes do Hermes, visualizar relações entre perfis e consultar a atividade das tarefas em um quadro Kanban.",
@@ -47,6 +51,7 @@ const projetos = {
         ]
     },
     rota: {
+        capa: "rota",
         titulo: "Rota de Fuga",
         contexto: "Projeto acadêmico • Projeto Aplicado II (UnDF)",
         texto: "Jogo desktop desenvolvido em Java para abordar a violência contra a mulher e utilizar a interação como recurso de conscientização sobre um tema social.",
@@ -59,6 +64,7 @@ const projetos = {
         ]
     },
     eventos: {
+        capa: "eventos",
         titulo: "Sistema de Gerenciamento de Eventos",
         contexto: "Projeto acadêmico • Desenvolvimento de Sistemas (Senac)",
         texto: "Aplicação web para cadastrar, consultar, editar, excluir e pesquisar eventos, armazenando informações como data, horário, local e cidade.",
@@ -158,7 +164,11 @@ const modal = document.getElementById("modal");
 function montarModal(p) {
     const lista = (p.praticei || p.desafios || []).map((i) => `<li>${i}</li>`).join("");
     const tags = p.tags.map((t) => `<li>${t}</li>`).join("");
-    const imagem = p.imagem ? `<div class="modal__img"><img src="${p.imagem}" alt="${p.alt}"></div>` : "";
+    const imagem = p.imagem
+        ? `<div class="modal__img"><img src="${p.imagem}" alt="${p.alt}"></div>`
+        : p.capa
+            ? `<div class="modal__img modal__img--capa project-cover project-cover--${p.capa}" aria-hidden="true"><span>${p.titulo}</span></div>`
+            : "";
     const estudos = p.problema ? `
             <h3 class="modal__sub">O problema</h3>
             <p class="modal__texto">${p.problema}</p>
