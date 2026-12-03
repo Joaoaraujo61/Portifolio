@@ -1360,11 +1360,11 @@ body::before {
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(
-        600px circle at var(--luz-x, 50%) var(--luz-y, 50%),
-        rgba(66, 126, 205, 0.24) 0%,
-        rgba(57, 112, 190, 0.16) 24%,
-        rgba(48, 94, 164, 0.07) 48%,
-        transparent 72%
+        680px circle at var(--luz-x, 50%) var(--luz-y, 50%),
+        rgba(76, 145, 235, 0.29) 0%,
+        rgba(65, 126, 215, 0.19) 25%,
+        rgba(53, 105, 185, 0.085) 52%,
+        transparent 74%
     );
     transition: opacity 500ms ease;
     will-change: background;
@@ -2520,4 +2520,82 @@ body {
     line-height: 1.25;
     text-align: center;
     text-wrap: balance;
+}
+
+
+/* ---------- Ajuste final da hierarquia e da interação da galeria da Home ---------- */
+@media (min-width: 1101px) {
+    .secao--projetos-home .grade--galeria {
+        align-items: center;
+        gap: clamp(10px, 1.35vw, 22px);
+        padding-top: 58px;
+        padding-bottom: 64px;
+    }
+
+    .secao--projetos-home .grade--galeria .card {
+        position: relative;
+        transform-origin: center center;
+        transition:
+            transform .46s cubic-bezier(.2, .72, .22, 1),
+            opacity .38s ease,
+            box-shadow .42s ease,
+            border-color .38s ease;
+        will-change: transform;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(1),
+    .secao--projetos-home .grade--galeria .card:nth-child(5) {
+        transform: translateY(24px) scale(.91);
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(2),
+    .secao--projetos-home .grade--galeria .card:nth-child(4) {
+        transform: translateY(-2px) scale(.98);
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(3) {
+        z-index: 4;
+        transform: translateY(-30px) scale(1.075);
+        border-color: var(--laranja-borda);
+        box-shadow: 0 24px 58px rgba(0, 0, 0, .34), 0 0 0 1px var(--laranja-borda);
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(1) .card__img,
+    .secao--projetos-home .grade--galeria .card:nth-child(5) .card__img {
+        aspect-ratio: 4 / 5;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(2) .card__img,
+    .secao--projetos-home .grade--galeria .card:nth-child(4) .card__img {
+        aspect-ratio: 5 / 5.5;
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(3) .card__img {
+        aspect-ratio: 4 / 5;
+    }
+
+    .secao--projetos-home .grade--galeria:has(.card:hover) .card:not(:hover) {
+        transform: scale(.94);
+        opacity: .78;
+    }
+
+    .secao--projetos-home .grade--galeria .card:hover,
+    .secao--projetos-home .grade--galeria .card:focus-within {
+        z-index: 10;
+        transform: translateY(-18px) scale(1.045);
+        opacity: 1;
+        border-color: var(--laranja);
+        box-shadow: 0 26px 58px rgba(0, 0, 0, .44), 0 0 0 1px var(--laranja-borda);
+    }
+
+    .secao--projetos-home .grade--galeria .card:nth-child(3):hover,
+    .secao--projetos-home .grade--galeria .card:nth-child(3):focus-within {
+        transform: translateY(-38px) scale(1.095);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .secao--projetos-home .grade--galeria .card {
+        will-change: auto;
+    }
 }
