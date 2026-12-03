@@ -1,6 +1,8 @@
 /* Dados dos projetos exibidos no modal. Para editar um texto ou link, altere aqui. */
 const projetos = {
     sigcon: {
+        imagemCapa: "assets/projetos/sigcon-capa.webp",
+        imagemModal: "assets/projetos/sigcon-modal.webp",
         capa: "sigcon",
         titulo: "SIGCON — Sistema de Gerenciamento de Contratos",
         contexto: "Projeto profissional • Desenvolvimento em equipe",
@@ -12,6 +14,8 @@ const projetos = {
         links: []
     },
     beebop: {
+        imagemCapa: "assets/projetos/beebop-capa.webp",
+        imagemModal: "assets/projetos/beebop-modal.webp",
         capa: "beebop",
         titulo: "BeeBop — Plataforma de descoberta musical",
         contexto: "Projeto final • Programa Transforma-se (Serasa + Senac)",
@@ -25,6 +29,8 @@ const projetos = {
         ]
     },
     opencampus: {
+        imagemCapa: "assets/projetos/open-campus-capa.webp",
+        imagemModal: "assets/projetos/open-campus-modal.webp",
         capa: "opencampus",
         titulo: "Open Campus — UnDF Conecta",
         contexto: "Hackathon UnDF Conecta 2026 • Projeto colaborativo",
@@ -38,6 +44,8 @@ const projetos = {
         ]
     },
     hermes: {
+        imagemCapa: "assets/projetos/hermes-control-center-capa.webp",
+        imagemModal: "assets/projetos/hermes-control-center-modal.webp",
         capa: "hermes",
         titulo: "Hermes Network Control Center",
         contexto: "Projeto pessoal • Dashboard de monitoramento",
@@ -51,6 +59,8 @@ const projetos = {
         ]
     },
     rota: {
+        imagemCapa: "assets/projetos/rota-de-fuga-capa.webp",
+        imagemModal: "assets/projetos/rota-de-fuga-modal.webp",
         capa: "rota",
         titulo: "Rota de Fuga",
         contexto: "Projeto acadêmico • Projeto Aplicado II (UnDF)",
@@ -64,6 +74,8 @@ const projetos = {
         ]
     },
     eventos: {
+        imagemCapa: "assets/projetos/gerenciador-eventos-capa.webp",
+        imagemModal: "assets/projetos/gerenciador-eventos-modal.webp",
         capa: "eventos",
         titulo: "Sistema de Gerenciamento de Eventos",
         contexto: "Projeto acadêmico • Desenvolvimento de Sistemas (Senac)",
@@ -77,6 +89,8 @@ const projetos = {
         ]
     },
     ytdw: {
+        imagemCapa: "assets/ytdw.png",
+        imagemModal: "assets/ytdw.png",
         titulo: "Baixador de Vídeos",
         contexto: "Projeto pessoal",
         imagem: "assets/ytdw.png",
@@ -93,6 +107,8 @@ const projetos = {
         ]
     },
     bot: {
+        imagemCapa: "assets/bot-telegram.png",
+        imagemModal: "assets/bot-telegram.png",
         titulo: "Bot Telegram",
         contexto: "Projeto de extensão",
         imagem: "assets/bot-telegram.png",
@@ -109,6 +125,8 @@ const projetos = {
         ]
     },
     conv: {
+        imagemCapa: "assets/conversor.png",
+        imagemModal: "assets/conversor.png",
         titulo: "Conversor de Moedas",
         contexto: "Desafio do Oracle Next Education",
         imagem: "assets/conversor.png",
@@ -124,6 +142,8 @@ const projetos = {
         ]
     },
     login: {
+        imagemCapa: "assets/login.png",
+        imagemModal: "assets/login.png",
         titulo: "Login Responsivo",
         contexto: "Projeto de front-end",
         imagem: "assets/login.png",
@@ -139,6 +159,8 @@ const projetos = {
         ]
     },
     calc: {
+        imagemCapa: "assets/calculator.png",
+        imagemModal: "assets/calculator.png",
         titulo: "Calculadora",
         contexto: "Projeto de estudo",
         imagem: "assets/calculator.png",
@@ -164,8 +186,8 @@ const modal = document.getElementById("modal");
 function montarModal(p) {
     const lista = (p.praticei || p.desafios || []).map((i) => `<li>${i}</li>`).join("");
     const tags = p.tags.map((t) => `<li>${t}</li>`).join("");
-    const imagem = p.imagem
-        ? `<div class="modal__img"><img src="${p.imagem}" alt="${p.alt}"></div>`
+    const imagem = p.imagemModal
+        ? `<div class="modal__img"><img src="${p.imagemModal}" alt="${p.alt || p.titulo}" onerror="this.closest('.modal__img').remove()"></div>`
         : p.capa
             ? `<div class="modal__img modal__img--capa project-cover project-cover--${p.capa}" aria-hidden="true"><span>${p.titulo}</span></div>`
             : "";
@@ -198,6 +220,22 @@ function montarModal(p) {
             <div class="hero__acoes modal__links">${links}</div>
         </div>`;
 }
+
+/* Renderiza a imagem de capa configurada para cada projeto.
+   Quando o arquivo ainda não existe, preserva a capa gráfica como fallback. */
+document.querySelectorAll("#grade-projetos [data-projeto]").forEach((botao) => {
+    const projeto = projetos[botao.dataset.projeto];
+    const quadro = botao.closest(".card__img");
+    if (!projeto?.imagemCapa || !quadro) return;
+
+    const img = document.createElement("img");
+    img.src = projeto.imagemCapa;
+    img.alt = "";
+    img.loading = "lazy";
+    img.setAttribute("aria-hidden", "true");
+    img.addEventListener("error", () => img.remove(), { once: true });
+    quadro.prepend(img);
+});
 
 document.querySelectorAll("[data-projeto]").forEach((botao) => {
     botao.addEventListener("click", () => {
