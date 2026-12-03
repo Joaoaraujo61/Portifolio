@@ -2745,3 +2745,34 @@ body {
         transition: none;
     }
 }
+
+
+/* ---------- Máscara azul unificada em todos os cards de projetos ---------- */
+.grade--galeria .card__img::after,
+.grade--auto .card__img::after {
+    background: rgba(15, 47, 75, .76);
+    opacity: 0;
+    transition: opacity .55s ease;
+}
+
+.grade--galeria .card:hover .card__img::after,
+.grade--galeria .card:focus-within .card__img::after,
+.grade--auto .card:hover .card__img::after,
+.grade--auto .card:focus-within .card__img::after {
+    opacity: 1;
+}
+
+.grade--galeria .card:hover .card__link,
+.grade--galeria .card:focus-within .card__link,
+.grade--auto .card:hover .card__link,
+.grade--auto .card:focus-within .card__link {
+    color: #fff;
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .grade--galeria .card__img::after,
+    .grade--auto .card__img::after {
+        background: rgba(15, 47, 75, .58);
+    }
+}
