@@ -2776,3 +2776,56 @@ body {
         background: rgba(15, 47, 75, .58);
     }
 }
+
+
+/* ---------- Máscara azul funcional também nas capas project-cover ---------- */
+/* project-cover desativa o ::after para remover seus ornamentos decorativos.
+   Aqui o pseudo-elemento é reaproveitado como camada de leitura no hover. */
+.grade--galeria .card__img::after,
+.grade--auto .card__img::after,
+.grade--galeria .card__img.project-cover::after,
+.grade--auto .card__img.project-cover::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+    right: auto;
+    bottom: auto;
+    border-radius: inherit;
+    filter: none;
+    background: rgba(15, 47, 75, .76);
+    opacity: 0;
+    transition: opacity .55s ease;
+    pointer-events: none;
+}
+
+.grade--galeria .card:hover .card__img::after,
+.grade--galeria .card:focus-within .card__img::after,
+.grade--auto .card:hover .card__img::after,
+.grade--auto .card:focus-within .card__img::after {
+    opacity: 1;
+}
+
+/* O título permanece acima da camada azul em todas as variações de capa. */
+.grade--galeria .card__link,
+.grade--auto .card__link,
+.grade--galeria .project-cover .card__link,
+.grade--auto .project-cover .card__link {
+    position: absolute;
+    z-index: 2;
+    color: #fff;
+}
+
+@media (hover: none) {
+    .grade--galeria .card__img::after,
+    .grade--auto .card__img::after,
+    .grade--galeria .card__img.project-cover::after,
+    .grade--auto .card__img.project-cover::after {
+        opacity: 1;
+        background: rgba(15, 47, 75, .58);
+    }
+}
