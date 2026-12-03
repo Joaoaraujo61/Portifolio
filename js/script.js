@@ -210,6 +210,7 @@ function criarCardProjeto(chave, projeto) {
         <article class="card" data-categoria="${categorias}">
             <div class="card__img${classeCapa}">
                 ${imagem}
+                <span class="card__overlay" aria-hidden="true"></span>
                 <button type="button" class="card__link" data-projeto="${chave}" aria-haspopup="dialog">${projeto.nomeCard || projeto.tituloCard || projeto.titulo.split(" — ")[0]}</button>
             </div>
         </article>`;
