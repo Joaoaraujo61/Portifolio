@@ -47,6 +47,7 @@ const projetos = {
         ]
     },
     hermes: {
+        tituloCard: "Hermes Control Center",
         categorias: "frontend",
         imagemCapa: "assets/projetos/hermes-control-center-capa.png",
         imagemModal: "assets/projetos/hermes-control-center-capa.png",
@@ -79,6 +80,7 @@ const projetos = {
         ]
     },
     eventos: {
+        tituloCard: "Gerenciador de Eventos",
         categorias: "fullstack backend",
         imagemCapa: "assets/projetos/gerenciador-eventos-capa.png",
         imagemModal: "assets/projetos/gerenciador-eventos-capa.png",
@@ -95,6 +97,7 @@ const projetos = {
         ]
     },
     ytdw: {
+        tituloCard: "Baixador de Vídeos",
         categorias: "backend",
         imagemCapa: "assets/projetos/baixador-de-videos-capa.png",
         imagemModal: "assets/projetos/baixador-de-videos-capa.png",
@@ -114,6 +117,7 @@ const projetos = {
         ]
     },
     bot: {
+        tituloCard: "Bot Telegram",
         categorias: "backend",
         imagemCapa: "assets/projetos/bot-capa.png",
         imagemModal: "assets/projetos/bot-capa.png",
@@ -133,6 +137,7 @@ const projetos = {
         ]
     },
     conv: {
+        tituloCard: "Conversor de Moedas",
         categorias: "backend",
         imagemCapa: "assets/projetos/conversor-de-moedas-capa.png",
         imagemModal: "assets/projetos/conversor-de-moedas-capa.png",
@@ -151,6 +156,7 @@ const projetos = {
         ]
     },
     login: {
+        tituloCard: "Login Responsivo",
         categorias: "frontend",
         imagemCapa: "assets/projetos/login-responsivo-capa.png",
         imagemModal: "assets/projetos/login-responsivo-capa.png",
@@ -169,6 +175,7 @@ const projetos = {
         ]
     },
     calc: {
+        tituloCard: "Calculadora",
         categorias: "frontend",
         imagemCapa: "assets/projetos/calculadora-capa.png",
         imagemModal: "assets/projetos/calculadora-capa.png",
@@ -195,7 +202,7 @@ const projetosEmDestaque = ["beebop", "opencampus", "sigcon", "hermes", "rota"];
 function criarCardProjeto(chave, projeto) {
     const classeCapa = projeto.capa ? ` project-cover project-cover--${projeto.capa}` : "";
     const imagem = projeto.imagemCapa
-        ? `<img src="${projeto.imagemCapa}" alt="${projeto.alt || `Capa do projeto ${projeto.titulo}`}" loading="lazy">`
+        ? `<img src="${projeto.imagemCapa}" alt="${projeto.alt || `Capa do projeto ${projeto.titulo}`}" loading="lazy" onerror="this.remove()">`
         : "";
     const categorias = projeto.categorias || "";
 
