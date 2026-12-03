@@ -1,8 +1,8 @@
 /* Dados dos projetos exibidos no modal. Para editar um texto ou link, altere aqui. */
 const projetos = {
     sigcon: {
-        imagemCapa: "assets/projetos/sigcon-capa.webp",
-        imagemModal: "assets/projetos/sigcon-modal.webp",
+        imagemCapa: "assets/projetos/sigcon-capa.png",
+        imagemModal: "assets/projetos/sigcon-modal.png",
         capa: "sigcon",
         titulo: "SIGCON — Sistema de Gerenciamento de Contratos",
         contexto: "Projeto profissional • Desenvolvimento em equipe",
@@ -14,8 +14,8 @@ const projetos = {
         links: []
     },
     beebop: {
-        imagemCapa: "assets/projetos/beebop-capa.webp",
-        imagemModal: "assets/projetos/beebop-modal.webp",
+        imagemCapa: "assets/projetos/beebop-capa.png",
+        imagemModal: "assets/projetos/beebop-modal.png",
         capa: "beebop",
         titulo: "BeeBop — Plataforma de descoberta musical",
         contexto: "Projeto final • Programa Transforma-se (Serasa + Senac)",
@@ -29,8 +29,8 @@ const projetos = {
         ]
     },
     opencampus: {
-        imagemCapa: "assets/projetos/open-campus-capa.webp",
-        imagemModal: "assets/projetos/open-campus-modal.webp",
+        imagemCapa: "assets/projetos/open-campus-capa.png",
+        imagemModal: "assets/projetos/open-campus-modal.png",
         capa: "opencampus",
         titulo: "Open Campus — UnDF Conecta",
         contexto: "Hackathon UnDF Conecta 2026 • Projeto colaborativo",
@@ -44,8 +44,8 @@ const projetos = {
         ]
     },
     hermes: {
-        imagemCapa: "assets/projetos/hermes-control-center-capa.webp",
-        imagemModal: "assets/projetos/hermes-control-center-modal.webp",
+        imagemCapa: "assets/projetos/hermes-control-center-capa.png",
+        imagemModal: "assets/projetos/hermes-control-center-modal.png",
         capa: "hermes",
         titulo: "Hermes Network Control Center",
         contexto: "Projeto pessoal • Dashboard de monitoramento",
@@ -59,8 +59,8 @@ const projetos = {
         ]
     },
     rota: {
-        imagemCapa: "assets/projetos/rota-de-fuga-capa.webp",
-        imagemModal: "assets/projetos/rota-de-fuga-modal.webp",
+        imagemCapa: "assets/projetos/rota-de-fuga-capa.png",
+        imagemModal: "assets/projetos/rota-de-fuga-modal.png",
         capa: "rota",
         titulo: "Rota de Fuga",
         contexto: "Projeto acadêmico • Projeto Aplicado II (UnDF)",
@@ -74,8 +74,8 @@ const projetos = {
         ]
     },
     eventos: {
-        imagemCapa: "assets/projetos/gerenciador-eventos-capa.webp",
-        imagemModal: "assets/projetos/gerenciador-eventos-modal.webp",
+        imagemCapa: "assets/projetos/gerenciador-eventos-capa.png",
+        imagemModal: "assets/projetos/gerenciador-eventos-modal.png",
         capa: "eventos",
         titulo: "Sistema de Gerenciamento de Eventos",
         contexto: "Projeto acadêmico • Desenvolvimento de Sistemas (Senac)",
