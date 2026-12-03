@@ -2719,7 +2719,8 @@ body {
     }
 
     .secao--projetos-home .grade--galeria .card__img img {
-        object-fit: fill;
+        /* Preserva a proporção original; pode recortar as bordas, nunca deformar. */
+        object-fit: cover;
         object-position: center;
         transform: none;
         transition: filter .45s ease;
