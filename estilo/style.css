@@ -2846,7 +2846,7 @@ body {
     z-index: 1;
     display: block;
     border-radius: inherit;
-    background: rgba(15, 47, 75, .76);
+    background: rgba(11, 13, 16, .84);
     opacity: 0;
     pointer-events: none;
     transition: opacity .55s ease;
@@ -2869,7 +2869,7 @@ body {
     .grade--galeria .card__overlay,
     .grade--auto .card__overlay {
         opacity: 1;
-        background: rgba(15, 47, 75, .58);
+        background: rgba(11, 13, 16, .68);
     }
 }
 
