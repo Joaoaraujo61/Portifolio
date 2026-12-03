@@ -352,8 +352,8 @@ document.querySelectorAll("[data-copy-email]").forEach((botao) => {
     let animacaoAtiva = false;
 
     function animar() {
-        atualX += (alvoX - atualX) * 0.10;
-        atualY += (alvoY - atualY) * 0.10;
+        atualX += (alvoX - atualX) * 0.24;
+        atualY += (alvoY - atualY) * 0.24;
 
         document.documentElement.style.setProperty("--luz-x", `${atualX}px`);
         document.documentElement.style.setProperty("--luz-y", `${atualY}px`);
