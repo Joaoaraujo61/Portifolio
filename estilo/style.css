@@ -1360,7 +1360,7 @@ body::before {
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(
-        680px circle at var(--luz-x, 50%) var(--luz-y, 50%),
+        440px circle at var(--luz-x, 50%) var(--luz-y, 50%),
         rgba(76, 145, 235, 0.29) 0%,
         rgba(65, 126, 215, 0.19) 25%,
         rgba(53, 105, 185, 0.085) 52%,
