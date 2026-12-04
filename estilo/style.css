@@ -3307,3 +3307,20 @@ body {
     }
 }
 
+/* Hero da home mais ampla e 50% mais próxima do menu */
+@media (min-width: 761px) {
+    .hero.conteudo {
+        max-width: 1500px;
+        padding-top: clamp(38px, 5vw, 69px);
+    }
+}
+
+/* Mantém a largura confortável em tablets sem criar rolagem horizontal */
+@media (min-width: 761px) and (max-width: 1100px) {
+    .hero.conteudo {
+        max-width: 100%;
+        padding-top: clamp(30px, 4vw, 48px);
+        padding-inline: clamp(20px, 3vw, 36px);
+    }
+}
+
