@@ -3324,3 +3324,11 @@ body {
     }
 }
 
+/* Mantém o retrato à direita enquanto a hero usa duas colunas */
+@media (min-width: 761px) {
+    .hero.conteudo .retrato {
+        order: 0;
+        justify-self: end;
+    }
+}
+
