@@ -115,6 +115,10 @@ a {
     box-shadow: 0 0 10px rgba(255, 138, 79, 0.6);
 }
 
+#web-span{
+    color: rgba(255, 138, 79, 0.6);
+}
+
 .menu__sub {
     color: var(--texto-suave);
     font-weight: 400;
