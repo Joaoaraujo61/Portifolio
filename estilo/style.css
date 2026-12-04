@@ -608,7 +608,7 @@ h3 {
 
     .retrato {
         justify-self: center;
-        max-width: 440px;
+        max-width: 500px;
         order: -1;
     }
 
@@ -3231,10 +3231,10 @@ body {
     }
 }
 
-/* Aumenta em 20% a imagem principal da hero, sem alterar retratos de outras páginas */
+/* Amplia o retrato principal da home sem alterar imagens de outras páginas */
 @media (min-width: 761px) {
     .hero.conteudo .retrato {
-        width: min(120%, 792px);
+        width: min(135%, 900px);
     }
 }
 
