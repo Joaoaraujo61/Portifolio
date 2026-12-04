@@ -3231,6 +3231,13 @@ body {
     }
 }
 
+/* Aumenta em 20% a imagem principal da hero, sem alterar retratos de outras páginas */
+@media (min-width: 761px) {
+    .hero.conteudo .retrato {
+        width: min(120%, 792px);
+    }
+}
+
 @media (min-width: 761px) and (max-width: 1100px) {
     .hero.conteudo {
         column-gap: clamp(72px, 9vw, 130px);
