@@ -3110,7 +3110,7 @@ body {
 }
 
 
-/* ---------- Ambiente global fixo: parede tipográfica e iluminação difusa ---------- */
+/* ---------- Ambiente global fixo: tipografia ambiente conforme referência ---------- */
 html {
     background: #090b0e;
 }
@@ -3128,36 +3128,37 @@ body {
     overflow: hidden;
     contain: strict;
     background:
-        radial-gradient(ellipse at 58% 45%, rgba(18, 29, 42, .34) 0%, transparent 56%),
-        linear-gradient(145deg, #0d1117 0%, #090b0e 58%, #0a0d12 100%);
+        radial-gradient(ellipse at 56% 42%, rgba(19, 31, 45, .28) 0%, transparent 58%),
+        linear-gradient(145deg, #0d1117 0%, #090b0e 62%, #0a0d12 100%);
 }
 
 .background-scene__light {
     position: absolute;
-    inset: -18%;
-    opacity: .7;
+    inset: -16%;
+    opacity: .58;
     background:
-        radial-gradient(ellipse at 0% 48%, rgba(56, 189, 248, .105) 0%, rgba(56, 189, 248, .035) 24%, transparent 52%),
-        radial-gradient(ellipse at 72% 0%, rgba(56, 189, 248, .035), transparent 42%),
-        radial-gradient(ellipse at 100% 100%, rgba(19, 33, 49, .22), transparent 48%);
+        radial-gradient(ellipse at 8% 42%, rgba(56, 189, 248, .085) 0%, rgba(56, 189, 248, .025) 28%, transparent 55%),
+        radial-gradient(ellipse at 78% 8%, rgba(56, 189, 248, .025), transparent 44%),
+        radial-gradient(ellipse at 100% 100%, rgba(19, 33, 49, .18), transparent 48%);
     transform: translateZ(0);
 }
 
 .background-scene__wall {
     position: absolute;
-    top: -12%;
-    bottom: -12%;
-    left: -13%;
-    width: min(78vw, 1120px);
+    top: -7%;
+    bottom: -7%;
+    left: -2%;
+    width: 112%;
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-    padding-block: 5vh;
-    perspective: 1100px;
-    transform: translateZ(0);
-    opacity: .3;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.92) 18%, rgba(0,0,0,.5) 52%, transparent 92%), linear-gradient(180deg, transparent 0%, #000 12%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.92) 18%, rgba(0,0,0,.5) 52%, transparent 92%), linear-gradient(180deg, transparent 0%, #000 12%, #000 84%, transparent 100%);
+    padding-block: 3vh;
+    perspective: 1500px;
+    transform: translateZ(0) rotateY(-5deg);
+    transform-origin: left center;
+    opacity: .24;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.94) 34%, rgba(0,0,0,.58) 72%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 9%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.94) 34%, rgba(0,0,0,.58) 72%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 9%, #000 88%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
 }
@@ -3168,56 +3169,57 @@ body {
     max-width: none;
     white-space: nowrap;
     font-family: var(--fonte-titulos);
-    font-size: clamp(2rem, 3.8vw, 4.7rem);
-    font-weight: 700;
-    line-height: 1.22;
-    letter-spacing: -.055em;
+    font-size: clamp(1.05rem, 2.25vw, 2rem);
+    font-weight: 600;
+    line-height: 1.52;
+    letter-spacing: -.035em;
     color: #38BDF8;
-    text-shadow: 0 0 28px rgba(56, 189, 248, .07);
-    filter: blur(1.8px);
+    text-shadow: 0 0 24px rgba(56, 189, 248, .055);
+    filter: blur(2.15px);
     transform-origin: left center;
-    transform: rotateY(58deg) skewY(-6deg) translateX(-3%);
+    transform: translateX(-1.5%);
 }
 
 .background-scene__line:nth-child(even) {
-    transform: rotateY(58deg) skewY(-6deg) translateX(-10%);
-    opacity: .7;
+    transform: translateX(-5%);
+    opacity: .72;
 }
 
 .background-scene__line:nth-child(3n) {
-    opacity: .48;
-    transform: rotateY(58deg) skewY(-6deg) translateX(4%);
+    opacity: .52;
+    transform: translateX(2%);
 }
 
 @media (max-width: 900px) {
     .background-scene__wall {
-        left: -29%;
-        width: 100vw;
+        left: -8%;
+        width: 122%;
         opacity: .2;
+        transform: translateZ(0) rotateY(-3deg);
     }
 
     .background-scene__line {
-        font-size: clamp(1.65rem, 5.4vw, 3rem);
-        filter: blur(1.5px);
-        transform: rotateY(52deg) skewY(-5deg) translateX(-8%);
+        font-size: clamp(1rem, 3.1vw, 1.55rem);
+        filter: blur(1.9px);
     }
 }
 
 @media (max-width: 600px) {
     .background-scene__wall {
-        left: -42%;
-        width: 112vw;
-        opacity: .14;
+        left: -15%;
+        width: 135%;
+        opacity: .16;
+        transform: none;
     }
 
     .background-scene__line {
-        font-size: clamp(1.35rem, 6vw, 2.1rem);
-        letter-spacing: -.045em;
-        filter: blur(1.25px);
+        font-size: clamp(.9rem, 4.2vw, 1.25rem);
+        letter-spacing: -.025em;
+        filter: blur(1.65px);
     }
 
     .background-scene__light {
-        opacity: .48;
+        opacity: .42;
     }
 }
 
