@@ -3259,3 +3259,51 @@ body {
     }
 }
 
+/* Aumenta a tipografia da navegação em 50%, preservando o encaixe responsivo */
+@media (min-width: 1101px) {
+    .menu__links a,
+    .menu__marca {
+        font-size: 1.425rem;
+    }
+
+    .menu__links {
+        gap: clamp(22px, 2.8vw, 46px);
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+    .menu__links a,
+    .menu__marca {
+        font-size: 1.1rem;
+    }
+
+    .menu__links {
+        gap: clamp(14px, 2vw, 24px);
+    }
+}
+
+@media (max-width: 640px) {
+    .menu__links a {
+        font-size: .9rem;
+    }
+
+    .menu__marca {
+        font-size: .9rem;
+    }
+
+    .menu__links {
+        gap: clamp(9px, 2.5vw, 16px);
+    }
+}
+
+@media (max-width: 560px) {
+    .menu__links a,
+    .menu__marca {
+        font-size: clamp(.76rem, 3.2vw, .84rem);
+    }
+
+    .menu__links {
+        gap: clamp(7px, 2.2vw, 12px);
+    }
+}
+
