@@ -3243,3 +3243,19 @@ body {
         column-gap: clamp(100px, 11vw, 160px);
     }
 }
+
+/* Amplia a área horizontal disponível para o texto principal da home */
+@media (min-width: 761px) {
+    .hero.conteudo {
+        grid-template-columns: minmax(0, 1.22fr) minmax(340px, .78fr);
+    }
+
+    .hero.conteudo .hero__texto {
+        max-width: 800px;
+    }
+
+    .hero.conteudo .hero__descricao {
+        max-width: 46rem;
+    }
+}
+
