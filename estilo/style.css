@@ -1444,7 +1444,7 @@ body > * {
     bottom: 8%;
     z-index: -1;
     border-radius: 50%;
-    filter: blur(2px);
+    filter: blur(2.8px);
     opacity: .55;
 }
 .project-cover--sigcon {
@@ -3168,13 +3168,13 @@ body {
     max-width: none;
     white-space: nowrap;
     font-family: var(--fonte-titulos);
-    font-size: clamp(2.25rem, 4.1vw, 4.6rem);
+    font-size: clamp(2.5rem, 4.6vw, 5.2rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -.055em;
     color: #38BDF8;
     text-shadow: 0 0 28px rgba(56, 189, 248, .06);
-    filter: blur(2.25px);
+    filter: blur(3.2px);
     transform-origin: left center;
     transform: rotateY(54deg) skewY(-4deg) scaleX(.88) translateX(1%);
 }
@@ -3192,7 +3192,7 @@ body {
     }
 
     .background-scene__line {
-        font-size: clamp(1.7rem, 4.7vw, 3.1rem);
+        font-size: clamp(1.9rem, 5.1vw, 3.5rem);
         filter: blur(2px);
         transform: rotateY(48deg) skewY(-3deg) scaleX(.88) translateX(1%);
     }
@@ -3206,9 +3206,9 @@ body {
     }
 
     .background-scene__line {
-        font-size: clamp(1.35rem, 5.5vw, 2.1rem);
+        font-size: clamp(1.5rem, 6vw, 2.35rem);
         letter-spacing: -.045em;
-        filter: blur(1.8px);
+        filter: blur(2.4px);
     }
 
     .background-scene__light {
