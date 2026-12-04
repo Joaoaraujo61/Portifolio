@@ -3152,7 +3152,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-    padding-block: 0.8vh;
+    padding-block: 15vh;
     perspective: 1200px;
     transform: translateZ(0);
     opacity: .27;
