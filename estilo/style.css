@@ -3227,7 +3227,7 @@ body {
 /* Ajuste final do afastamento entre texto e retrato na hero da home */
 @media (min-width: 761px) {
     .hero.conteudo {
-        column-gap: clamp(100px, 12vw, 200px);
+        column-gap: clamp(140px, 15vw, 240px);
     }
 }
 
@@ -3240,6 +3240,6 @@ body {
 
 @media (min-width: 761px) and (max-width: 1100px) {
     .hero.conteudo {
-        column-gap: clamp(72px, 9vw, 130px);
+        column-gap: clamp(100px, 11vw, 160px);
     }
 }
