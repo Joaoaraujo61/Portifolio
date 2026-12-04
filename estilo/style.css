@@ -1622,7 +1622,7 @@ body > * {
    sem perder a consistência da tipografia e dos espaços. */
 .hero {
     grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
-    gap: clamp(36px, 6vw, 100px);
+    gap: clamp(56px, 8vw, 136px);
     padding-top: clamp(76px, 10vw, 138px);
     padding-bottom: clamp(52px, 7vw, 96px);
 }
