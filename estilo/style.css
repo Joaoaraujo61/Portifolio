@@ -3151,8 +3151,8 @@ body {
     width: min(82vw, 1180px);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding-block: 1.5vh;
+    justify-content: space-evenly;
+    padding-block: 0.8vh;
     perspective: 1200px;
     transform: translateZ(0);
     opacity: .27;
