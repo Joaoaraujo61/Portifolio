@@ -1186,7 +1186,7 @@ li,
 }
 
 .menu__ponto {
-    background-color: #a5acb7;
+    background-color: #59677F;
     box-shadow: none;
 }
 
@@ -1230,7 +1230,7 @@ li,
 }
 
 .retrato__faixa {
-    border-color: #a5acb7;
+    border-color: #59677F;
     box-shadow: none;
 }
 
@@ -2850,7 +2850,7 @@ body {
     z-index: 1;
     display: block;
     border-radius: inherit;
-    background: rgba(243, 246, 251, .84);
+    background: rgba(36, 78, 209, .84);
     opacity: 0;
     pointer-events: none;
     transition: opacity .55s ease;
@@ -2873,7 +2873,7 @@ body {
     .grade--galeria .card__overlay,
     .grade--auto .card__overlay {
         opacity: 1;
-        background: rgba(243, 246, 251, .68);
+        background: rgba(36, 78, 209, .68);
     }
 }
 
