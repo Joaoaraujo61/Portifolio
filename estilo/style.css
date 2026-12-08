@@ -3336,9 +3336,8 @@ body {
     }
 }
 
-/* Tratamento sutil da foto de perfil na hero: pele um pouco mais clara,
-   cores menos saturadas e contraste suavizado. */
+/* Mantém o preto e branco e o clareamento sutil da foto na hero. */
 .hero.conteudo .retrato__base,
 .hero.conteudo .retrato__faixa img {
-    filter: brightness(1.08) contrast(.96) saturate(.82);
+    filter: grayscale(1) brightness(1.08) contrast(.96) saturate(.82);
 }
