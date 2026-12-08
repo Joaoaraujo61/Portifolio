@@ -1,15 +1,15 @@
 :root {
-    --fundo: #0b0d10;
-    --superficie: #12151a;
-    --superficie-2: #191d23;
-    --borda: #292e36;
+    --fundo: #121214;
+    --superficie: #19191c;
+    --superficie-2: #202024;
+    --borda: #333238;
     --texto: #f1f2f4;
     --texto-suave: #a5acb7;
-    --laranja: #c98b6d;
-    --laranja-fundo: rgba(201, 139, 109, 0.08);
-    --laranja-borda: rgba(201, 139, 109, 0.28);
-    --ciano: #a5acb7;
-    --ciano-fundo: rgba(165, 172, 183, 0.07);
+    --laranja: #FF8C42;
+    --laranja-fundo: rgba(255, 140, 66, 0.10);
+    --laranja-borda: rgba(255, 140, 66, 0.34);
+    --ciano: #FF8C42;
+    --ciano-fundo: rgba(255, 140, 66, 0.07);
     --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --fonte-titulos: "Manrope", "Inter", system-ui, sans-serif;
     --largura: 1080px;
@@ -1287,10 +1287,10 @@ li,
 
 /* ---------- Hierarquia de atenção: acentos pontuais ---------- */
 :root {
-    --laranja: #d58b65;
-    --laranja-fundo: rgba(213, 139, 101, 0.11);
-    --laranja-borda: rgba(213, 139, 101, 0.34);
-    --laranja-forte: #e6a078;
+    --laranja: #FF8C42;
+    --laranja-fundo: rgba(255, 140, 66, 0.11);
+    --laranja-borda: rgba(255, 140, 66, 0.36);
+    --laranja-forte: #FF9D5C;
 }
 
 /* Ação principal: o caminho de contato deve ser o ponto mais evidente. */
@@ -1309,7 +1309,7 @@ li,
 /* Navegação e links: acento apenas para indicar localização e próximo passo. */
 .menu__ponto {
     background: var(--laranja);
-    box-shadow: 0 0 9px rgba(213, 139, 101, 0.24);
+    box-shadow: 0 0 9px rgba(255, 140, 66, 0.24);
 }
 
 .menu__links a[aria-current="page"],
@@ -3116,7 +3116,7 @@ body {
 
 /* ---------- Ambiente global fixo: parede tipográfica ---------- */
 html {
-    background: #090b0e;
+    background: #121214;
 }
 
 body {
@@ -3132,8 +3132,8 @@ body {
     overflow: hidden;
     contain: strict;
     background:
-        radial-gradient(ellipse at 52% 45%, rgba(18, 29, 42, .3) 0%, transparent 58%),
-        linear-gradient(145deg, #0d1117 0%, #090b0e 60%, #0a0d12 100%);
+        radial-gradient(ellipse at 52% 45%, rgba(56, 32, 21, .48) 0%, transparent 58%),
+        linear-gradient(145deg, #171416 0%, #121214 60%, #121214 100%);
 }
 
 .background-scene__light {
@@ -3141,9 +3141,9 @@ body {
     inset: -18%;
     opacity: .62;
     background:
-        radial-gradient(ellipse at 0% 48%, rgba(56, 189, 248, .09) 0%, rgba(56, 189, 248, .03) 26%, transparent 52%),
-        radial-gradient(ellipse at 72% 0%, rgba(56, 189, 248, .03), transparent 42%),
-        radial-gradient(ellipse at 100% 100%, rgba(19, 33, 49, .2), transparent 48%);
+        radial-gradient(ellipse at 0% 48%, rgba(56, 32, 21, .30) 0%, rgba(56, 32, 21, .10) 26%, transparent 52%),
+        radial-gradient(ellipse at 72% 0%, rgba(56, 32, 21, .12), transparent 42%),
+        radial-gradient(ellipse at 100% 100%, rgba(56, 32, 21, .22), transparent 48%);
     transform: translateZ(0);
 }
 
@@ -3176,8 +3176,8 @@ body {
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -.055em;
-    color: #38BDF8;
-    text-shadow: 0 0 28px rgba(56, 189, 248, .06);
+    color: #382015;
+    text-shadow: 0 0 28px rgba(56, 32, 21, .18);
     filter: blur(3.2px);
     transform-origin: left center;
     transform: rotateY(54deg) skewY(-4deg) scaleX(.88) translateX(1%);
