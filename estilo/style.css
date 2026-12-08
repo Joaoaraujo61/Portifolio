@@ -1,8 +1,8 @@
 :root {
-    --fundo: #080A09;
-    --superficie: #111513;
-    --superficie-2: #14221A;
-    --borda: #293A30;
+    --fundo: #090B0E;
+    --superficie: #111317;
+    --superficie-2: #171B1A;
+    --borda: #292D31;
     --texto: #E4F1F1;
     --texto-suave: #A5B9B9;
     --laranja: #00E676;
@@ -92,7 +92,7 @@ a {
     padding: 10px 12px 10px 20px;
     border: 1px solid var(--borda);
     border-radius: 14px;
-    background-color: rgba(8, 10, 9, 0.82);
+    background-color: rgba(9, 11, 14, 0.82);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
@@ -735,7 +735,7 @@ body.modal-aberto {
 }
 
 .modal::backdrop {
-    background-color: rgba(8, 10, 9, 0.78);
+    background-color: rgba(9, 11, 14, 0.78);
     backdrop-filter: blur(4px);
 }
 
@@ -762,7 +762,7 @@ body.modal-aberto {
     height: 40px;
     border: 1px solid var(--borda);
     border-radius: 10px;
-    background-color: rgba(8, 10, 9, 0.8);
+    background-color: rgba(9, 11, 14, 0.8);
     color: var(--texto);
     cursor: pointer;
     transition: border-color 0.2s;
@@ -1198,7 +1198,7 @@ li,
 .botao {
     border-color: #E4F1F1;
     background: #E4F1F1;
-    color: #080A09;
+    color: #090B0E;
 }
 
 .botao:hover {
@@ -1254,18 +1254,18 @@ li,
 
 .grade--galeria .card__img {
     background:
-        linear-gradient(135deg, #080A09, #080A09);
+        linear-gradient(135deg, #090B0E, #090B0E);
 }
 
 .grade--galeria .card__img::after,
 .grade--auto .card__img::after {
-    background: rgba(8, 10, 9, .78);
+    background: rgba(9, 11, 14, .78);
 }
 
 @media (hover: none) {
     .grade--galeria .card__img::after,
     .grade--auto .card__img::after {
-        background: rgba(8, 10, 9, .62);
+        background: rgba(9, 11, 14, .62);
     }
 }
 
@@ -1297,7 +1297,7 @@ li,
 .botao:not(.botao--neutro) {
     background: var(--laranja);
     border-color: var(--laranja);
-    color: #080A09;
+    color: #090B0E;
     font-weight: 650;
 }
 
@@ -1452,13 +1452,13 @@ body > * {
     opacity: .55;
 }
 .project-cover--sigcon {
-    background: radial-gradient(ellipse at 20% 15%, rgba(0, 230, 118, .34), transparent 58%), linear-gradient(135deg, #00E676, #080A09);
+    background: radial-gradient(ellipse at 20% 15%, rgba(0, 230, 118, .34), transparent 58%), linear-gradient(135deg, #00E676, #090B0E);
 }
 .project-cover--sigcon::after {
     background: #00E676;
 }
 .project-cover--beebop {
-    background: radial-gradient(ellipse at 80% 20%, rgba(0, 230, 118, .32), transparent 55%), linear-gradient(135deg, #080A09, #080A09);
+    background: radial-gradient(ellipse at 80% 20%, rgba(0, 230, 118, .32), transparent 55%), linear-gradient(135deg, #090B0E, #090B0E);
 }
 .project-cover--beebop::after {
     background: #00E676;
@@ -1489,25 +1489,25 @@ body > * {
 .project-cover--opencampus {
     background:
         radial-gradient(ellipse at 18% 82%, rgba(0, 230, 118, .30), transparent 55%),
-        linear-gradient(135deg, #080A09, #080A09);
+        linear-gradient(135deg, #090B0E, #090B0E);
 }
 .project-cover--opencampus::after { background: #00E676; }
 .project-cover--hermes {
     background:
         radial-gradient(ellipse at 78% 18%, rgba(0, 230, 118, .34), transparent 58%),
-        linear-gradient(135deg, #00E676, #080A09);
+        linear-gradient(135deg, #00E676, #090B0E);
 }
 .project-cover--hermes::after { background: #00E676; }
 .project-cover--rota {
     background:
         radial-gradient(ellipse at 18% 18%, rgba(0, 230, 118, .28), transparent 58%),
-        linear-gradient(135deg, #080A09, #080A09);
+        linear-gradient(135deg, #090B0E, #090B0E);
 }
 .project-cover--rota::after { background: #00E676; }
 .project-cover--eventos {
     background:
         radial-gradient(ellipse at 78% 82%, rgba(0, 230, 118, .26), transparent 58%),
-        linear-gradient(135deg, #080A09, #080A09);
+        linear-gradient(135deg, #090B0E, #090B0E);
 }
 .project-cover--eventos::after { background: #00E676; }
 
@@ -3116,7 +3116,7 @@ body {
 
 /* ---------- Ambiente global fixo: parede tipográfica ---------- */
 html {
-    background: #080A09;
+    background: #090B0E;
 }
 
 body {
@@ -3133,7 +3133,7 @@ body {
     contain: strict;
     background:
         radial-gradient(ellipse at 52% 45%, rgba(0, 230, 118, .48) 0%, transparent 58%),
-        linear-gradient(145deg, #080A09 0%, #080A09 60%, #080A09 100%);
+        linear-gradient(145deg, #090B0E 0%, #090B0E 60%, #090B0E 100%);
 }
 
 .background-scene__light {
