@@ -1,15 +1,15 @@
 :root {
-    --fundo: #121214;
-    --superficie: #19191c;
-    --superficie-2: #202024;
-    --borda: #333238;
+    --fundo: #0A0F0D;
+    --superficie: #111713;
+    --superficie-2: #17201a;
+    --borda: #26352b;
     --texto: #f1f2f4;
     --texto-suave: #a5acb7;
-    --laranja: #FF8C42;
-    --laranja-fundo: rgba(255, 140, 66, 0.10);
-    --laranja-borda: rgba(255, 140, 66, 0.34);
-    --ciano: #FF8C42;
-    --ciano-fundo: rgba(255, 140, 66, 0.07);
+    --laranja: #00E676;
+    --laranja-fundo: rgba(0, 230, 118, 0.10);
+    --laranja-borda: rgba(0, 230, 118, 0.34);
+    --ciano: #00E676;
+    --ciano-fundo: rgba(0, 230, 118, 0.07);
     --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --fonte-titulos: "Manrope", "Inter", system-ui, sans-serif;
     --largura: 1080px;
@@ -1288,9 +1288,9 @@ li,
 /* ---------- Hierarquia de atenção: acentos pontuais ---------- */
 :root {
     --laranja: #FF8C42;
-    --laranja-fundo: rgba(255, 140, 66, 0.11);
-    --laranja-borda: rgba(255, 140, 66, 0.36);
-    --laranja-forte: #FF9D5C;
+    --laranja-fundo: rgba(0, 230, 118, 0.11);
+    --laranja-borda: rgba(0, 230, 118, 0.36);
+    --laranja-forte: #39F58F;
 }
 
 /* Ação principal: o caminho de contato deve ser o ponto mais evidente. */
@@ -1309,7 +1309,7 @@ li,
 /* Navegação e links: acento apenas para indicar localização e próximo passo. */
 .menu__ponto {
     background: var(--laranja);
-    box-shadow: 0 0 9px rgba(255, 140, 66, 0.24);
+    box-shadow: 0 0 9px rgba(0, 230, 118, 0.24);
 }
 
 .menu__links a[aria-current="page"],
@@ -3116,7 +3116,7 @@ body {
 
 /* ---------- Ambiente global fixo: parede tipográfica ---------- */
 html {
-    background: #121214;
+    background: #0A0F0D;
 }
 
 body {
@@ -3132,8 +3132,8 @@ body {
     overflow: hidden;
     contain: strict;
     background:
-        radial-gradient(ellipse at 52% 45%, rgba(56, 32, 21, .48) 0%, transparent 58%),
-        linear-gradient(145deg, #171416 0%, #121214 60%, #121214 100%);
+        radial-gradient(ellipse at 52% 45%, rgba(14, 43, 32, .48) 0%, transparent 58%),
+        linear-gradient(145deg, #101812 0%, #0A0F0D 60%, #0A0F0D 100%);
 }
 
 .background-scene__light {
@@ -3141,9 +3141,9 @@ body {
     inset: -18%;
     opacity: .62;
     background:
-        radial-gradient(ellipse at 0% 48%, rgba(56, 32, 21, .30) 0%, rgba(56, 32, 21, .10) 26%, transparent 52%),
-        radial-gradient(ellipse at 72% 0%, rgba(56, 32, 21, .12), transparent 42%),
-        radial-gradient(ellipse at 100% 100%, rgba(56, 32, 21, .22), transparent 48%);
+        radial-gradient(ellipse at 0% 48%, rgba(14, 43, 32, .30) 0%, rgba(14, 43, 32, .10) 26%, transparent 52%),
+        radial-gradient(ellipse at 72% 0%, rgba(14, 43,32, .12), transparent 42%),
+        radial-gradient(ellipse at 100% 100%, rgba(14, 43, 32, .22), transparent 48%);
     transform: translateZ(0);
 }
 
@@ -3176,8 +3176,8 @@ body {
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -.055em;
-    color: #38BDF8;
-    text-shadow: 0 0 28px rgba(56, 189, 248, .06);
+    color: #0E2B20;
+    text-shadow: 0 0 28px rgba(14, 43, 32, .18);
     filter: blur(5.2px);
     transform-origin: left center;
     transform: rotateY(54deg) skewY(-4deg) scaleX(.88) translateX(1%);
