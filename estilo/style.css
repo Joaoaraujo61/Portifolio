@@ -116,7 +116,7 @@ a {
 }
 
 #web-span{
-    color: rgba(255, 138, 79, 0.6);
+    color: rgba(255, 138, 79, 0.8);
 }
 
 .menu__sub {
@@ -3178,7 +3178,7 @@ body {
     letter-spacing: -.055em;
     color: #38BDF8;
     text-shadow: 0 0 28px rgba(56, 189, 248, .06);
-    filter: blur(3.2px);
+    filter: blur(5.2px);
     transform-origin: left center;
     transform: rotateY(54deg) skewY(-4deg) scaleX(.88) translateX(1%);
 }
