@@ -3336,8 +3336,10 @@ body {
     }
 }
 
-/* Mantém o preto e branco e o clareamento sutil da foto na hero. */
-.hero.conteudo .retrato__base,
+/* Base em preto e branco; faixa interna colorida e levemente mais pálida. */
+.hero.conteudo .retrato__base {
+    filter: grayscale(1) brightness(.92) contrast(1.05);
+}
 .hero.conteudo .retrato__faixa img {
-    filter: grayscale(1) brightness(1.08) contrast(.96) saturate(.82);
+    filter: brightness(1.10) contrast(.96) saturate(.82);
 }
