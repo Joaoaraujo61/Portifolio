@@ -1375,7 +1375,7 @@ body::before {
 }
 
 body.luz-ativa::before {
-    opacity: .58;
+    opacity: .80;
 }
 
 /* Conteúdo acima da luz ambiente. */
